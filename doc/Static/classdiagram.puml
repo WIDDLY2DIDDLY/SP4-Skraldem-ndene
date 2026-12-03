@@ -1,0 +1,27 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class SortingAPP
+class UI
+class Container
+class RecyclingStation
+class Trashlist
+class AgentAPI
+class Waste
+class Admin
+class FileIO
+enum Category
+
+UI o-- SortingAPP
+SortingAPP --> RecyclingStation
+RecyclingStation o.. Admin
+SortingAPP --> Trashlist
+RecyclingStation *-- Category
+Category *-- Container
+Category *-- Waste
+Trashlist ..> AgentAPI
+SortingAPP ..> FileIO
+
+
+
+@enduml
