@@ -1,0 +1,35 @@
+@startuml
+
+object RecyclingStation
+object Container
+object Category
+object Agent_API
+object Admin
+object Trashlist
+object Waste
+object UI
+object SortingAPP
+
+UI o-- SortingAPP:has-a
+
+SortingAPP *-- RecyclingStation:has-a
+
+RecyclingStation *-- Category:has-a
+
+RecyclingStation "0..*"  o.. "0..*"  Admin:uses
+
+Trashlist *-- Category:has-a
+
+Trashlist ..> Agent_API:uses
+
+SortingAPP *-- Trashlist:has-a
+
+Category "0..*" *-- "0..*" Waste:has–a
+
+Category "0..*" *-- "0..*" Container:has–a
+
+
+
+
+ 
+@enduml
