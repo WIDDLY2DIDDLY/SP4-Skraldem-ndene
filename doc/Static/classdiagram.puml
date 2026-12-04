@@ -1,28 +1,101 @@
 @startuml
 'https://plantuml.com/class-diagram
 
-class SortingApp
-class UI
-class Container
-class RecyclingStation
-class TrashList
-class AgentAPI
-class Waste
-class Admin
-class FileIO
-enum Category
+class SortingApp{
++ void newTrashList()
++ void loadTrashList()
+
+}
+class UI{
+- SortingApp sortingApp
+- Scanner input
++ void displayUI()
++ void showOptions()
++ void exitApp()
+}
+
+class Container{
+- int number
+String color
+}
+class RecyclingStation{
+String name
+String address
+
++ void assignWasteToContainer()
++ void showLayout()
++ void adminLogin(String username, String password)
+
+}
+class TrashList{
++ void addWaste(String waste)
++ void removeWaste(String waste)
++ void clearList(List trashList)
++ List getWasteList()
+}
+class AgentAPI{
++ void sortWaste(List waste)
+}
+class Waste{
+String waste
+}
+class Admin{
++ void addContainer(Category category)
++ void removeContainer(Container container)
++ void moveContainer(Container container)
+}
+class FileIO{
++ void readData(String path)
++ void writeData(String path, String data, boolean append)
+}
+enum Category{
+  MURSTEN_TIL_GENBRUG
+  BETON
+  BETON_TEGL_OG_MURSTEN
+  ASFALT
+  SANITET
+  KLINKER
+  UFORURENET_TRAE
+  IMPRAEGNERET_TRAE
+  GIPS
+  FIBERCEMENT
+  FIBERGIPS
+  PLANGLAS
+  VINDUER
+  ISOLERING
+  FLAMINGO
+  HAARD_PVC
+  TRAPEZPLADER
+  JERN_OG_METAL("Jern og Metal", grå)
+  TAGPAP
+  ETERNIT_ASBEST
+  ASBESTFRI_ETERNIT
+  PCB
+  AFFALD_TIL_FORBRAENDING
+  DEPONI
+  BYGGEMATERIALER_TIL_GENBRUG
+  ...
+}
+
+class Main{
++{static} void main (String[] args)
+
+}
 
 UI o-- SortingApp
 SortingApp --> RecyclingStation
 RecyclingStation o.. Admin
 SortingApp --> TrashList
-Container *-- Category
-Waste *-- Category
+Admin ..> Category
+AgentAPI ..> Category
 RecyclingStation *-- Container
-Container *-- Waste
 TrashList ..> AgentAPI
 SortingApp ..> FileIO
-Trashlist *-- Waste
+TrashList *-- Waste
+Main ..> UI:uses
+RecyclingStation ..> TrashList
+
+
 
 
 @enduml
