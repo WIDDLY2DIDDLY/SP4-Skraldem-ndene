@@ -1,0 +1,11 @@
+# Build output
+target/
+out/
+
+# IntelliJ (each person's own settings; Maven's pom.xml sets up the project)
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
