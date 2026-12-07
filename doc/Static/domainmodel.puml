@@ -9,15 +9,12 @@ object Waste
 object UI
 object SortingApp
 object Category
-object FileIO
-object Main
 
-Main ..> UI : uses
 UI o-- SortingApp : has-a
 SortingApp --> RecyclingStation : has-a
 SortingApp --> TrashList : has-a
 SortingApp ..> AgentAPI : uses
-SortingApp ..> FileIO : uses
+
 RecyclingStation "0..*" o.. "0..*" Admin : uses
 RecyclingStation "0..*" *-- "0..*" Container : has-a
 Container --> Category : has-a
