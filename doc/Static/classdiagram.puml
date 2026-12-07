@@ -17,6 +17,7 @@ class SortingApp{
 + void moveContainer(Container container)
 + void loadStations()
 + void selectStation(RecyclingStation station)
++ void saveTrashlist()
 }
 class UI{
 - SortingApp sortingApp
