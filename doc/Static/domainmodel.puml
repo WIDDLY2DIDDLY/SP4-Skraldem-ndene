@@ -2,31 +2,28 @@
 
 object RecyclingStation
 object Container
-object Agent_API
+object AgentAPI
 object Admin
-object Trashlist
+object TrashList
 object Waste
 object UI
-object SortingAPP
+object SortingApp
+object Category
+object FileIO
+object Main
 
-UI o-- SortingAPP:has-a
+Main ..> UI : uses
+UI o-- SortingApp : has-a
+SortingApp --> RecyclingStation : has-a
+SortingApp --> TrashList : has-a
+SortingApp ..> AgentAPI : uses
+SortingApp ..> FileIO : uses
+RecyclingStation "0..*" o.. "0..*" Admin : uses
+RecyclingStation "0..*" *-- "0..*" Container : has-a
+Container --> Category : has-a
+TrashList *-- Waste : has-a
+AgentAPI ..> Category : uses
 
-SortingAPP *-- RecyclingStation:has-a
+Admin ..> Category : uses
 
-RecyclingStation "0..*"  o.. "0..*"  Admin:uses
-
-Trashlist *-- Waste:has-a
-
-Trashlist ..> Agent_API:uses
-
-SortingAPP *-- Trashlist:has-a
-
-Container "0..*" *-- "0..*" Waste:has–a
-
-RecyclingStation "0..*" *-- "0..*" Container:has–a
-
-
-
-
- 
 @enduml
