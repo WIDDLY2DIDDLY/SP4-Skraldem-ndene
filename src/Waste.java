@@ -2,7 +2,7 @@ public class Waste {
 
     String waste;
 
-    public Waste(String waste){
+    public Waste(String waste) {
         this.waste = waste;
 
     }

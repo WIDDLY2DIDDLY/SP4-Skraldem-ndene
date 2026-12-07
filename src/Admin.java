@@ -3,16 +3,16 @@ public class Admin {
     private String username;
     private String password;
 
-public Admin(String username, String password){
-    this.username = username;
-    this.password = password;
-}
+    public Admin(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
 
-public String getUsername(){
-    return username;
-}
+    public String getUsername() {
+        return username;
+    }
 
-    public boolean checkPassword(){
-    return this.password.equals(password);
+    public boolean checkPassword() {
+        return this.password.equals(password);
     }
 }
