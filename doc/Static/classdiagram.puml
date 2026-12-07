@@ -2,14 +2,21 @@
 'https://plantuml.com/class-diagram
 
 class SortingApp{
+- List <RecyclingStation> stations
+- RecyclingStation currentStation
+- Admin admin
 + void newTrashList()
 + void loadTrashList()
 + void sortTrashList()
 + Container findContainer(Category category)
-+ void adminLogin(String username, String password)
++ boolean adminLogin(String username, String password)
++ void adminLogout()
++ boolean isAdminLoggedIn()
 + void addContainer(Category category)
 + void removeContainer(Container container)
 + void moveContainer(Container container)
++ void loadStations()
++ void selectStation(RecyclingStation station)
 }
 class UI{
 - SortingApp sortingApp
@@ -17,6 +24,7 @@ class UI{
 + void displayUI()
 + void showOptions()
 + void showLayout()
++ void showStations()
 + void exitApp()
 }
 
@@ -28,6 +36,7 @@ Category category
 class RecyclingStation{
 String name
 String address
+- List<Container> containers
 + List getContainers()
 }
 class TrashList{
@@ -85,7 +94,7 @@ class Main{
 }
 
 UI o-- SortingApp
-SortingApp --> RecyclingStation
+SortingApp o-- RecyclingStation
 RecyclingStation o.. Admin
 SortingApp --> TrashList
 Admin ..> Category
