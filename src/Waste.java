@@ -1,6 +1,6 @@
 public class Waste {
 
-    String waste;
+    private String waste;
 
     public Waste(String waste) {
         this.waste = waste;

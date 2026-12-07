@@ -12,7 +12,7 @@ public class Admin {
         return username;
     }
 
-    public boolean checkPassword() {
-        return this.password.equals(password);
+    public boolean checkPassword(String inputPassword) {
+        return this.password.equals(inputPassword);
     }
 }
