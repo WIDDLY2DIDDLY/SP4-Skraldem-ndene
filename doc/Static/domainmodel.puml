@@ -1,24 +1,32 @@
 @startuml
 
-object RecyclingStation
-object Container
-object AgentAPI
-object Admin
-object TrashList
-object Waste
 object UI
+
 object SortingApp
+
+object TrashList
+object RecyclingStation
+object AgentAPI
+
+object Container
+object Admin
+object Waste
+
 object Category
 
 UI o-- SortingApp : has-a
+
 SortingApp --> RecyclingStation : has-a
 SortingApp --> TrashList : has-a
 SortingApp ..> AgentAPI : uses
 
 RecyclingStation "0..*" o.. "0..*" Admin : uses
 RecyclingStation "0..*" *-- "0..*" Container : has-a
+
 Container --> Category : has-a
+
 TrashList *-- Waste : has-a
+
 AgentAPI ..> Category : uses
 
 Admin ..> Category : uses
