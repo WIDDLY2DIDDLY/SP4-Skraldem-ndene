@@ -4,48 +4,50 @@
 class SortingApp{
 + void newTrashList()
 + void loadTrashList()
-
++ void sortTrashList()
++ Container findContainer(Category category)
++ void adminLogin(String username, String password)
++ void addContainer(Category category)
++ void removeContainer(Container container)
++ void moveContainer(Container container)
 }
 class UI{
 - SortingApp sortingApp
 - Scanner input
 + void displayUI()
 + void showOptions()
++ void showLayout()
 + void exitApp()
 }
 
 class Container{
 - int number
 String color
+Category category
 }
 class RecyclingStation{
 String name
 String address
-
-+ void assignWasteToContainer()
-+ void showLayout()
-+ void adminLogin(String username, String password)
-
++ List getContainers()
 }
 class TrashList{
 + void addWaste(String waste)
 + void removeWaste(String waste)
-+ void clearList(List trashList)
++ void clearList()
 + List getWasteList()
 }
 class AgentAPI{
-+ void sortWaste(List waste)
++ List sortWaste(List waste)
 }
 class Waste{
 String waste
 }
 class Admin{
-+ void addContainer(Category category)
-+ void removeContainer(Container container)
-+ void moveContainer(Container container)
+String username
+String password
 }
 class FileIO{
-+ void readData(String path)
++ List readData(String path)
 + void writeData(String path, String data, boolean append)
 }
 enum Category{
@@ -89,11 +91,11 @@ SortingApp --> TrashList
 Admin ..> Category
 AgentAPI ..> Category
 RecyclingStation *-- Container
-TrashList ..> AgentAPI
 SortingApp ..> FileIO
 TrashList *-- Waste
 Main ..> UI:uses
-RecyclingStation ..> TrashList
+SortingApp ..> AgentAPI
+Container --> Category
 
 
 
