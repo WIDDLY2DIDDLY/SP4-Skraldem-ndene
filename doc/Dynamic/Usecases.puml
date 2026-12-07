@@ -11,19 +11,19 @@ usecase "Load trash list UC4" as UC4
 usecase "Navigate to containers UC5" as UC5
 usecase "Admin login UC6" as UC6
 
-usecase "Remove container UC8" as UC8
-usecase "Add container UC9" as UC9
-usecase "Move container UC10" as UC10
-usecase "Add waste UC11" as UC11
-usecase "Remove waste UC12" as UC12
-usecase "Show the trash list UC13" as UC13
-usecase "Clear trash list UC14" as UC14
+usecase "Remove container UC7" as UC7
+usecase "Add container UC8" as UC8
+usecase "Move container UC9" as UC9
+usecase "Add waste UC10" as UC10
+usecase "Remove waste UC11" as UC11
+usecase "Show the trash list UC12" as UC12
+usecase "Clear trash list UC13" as UC13
 
 
 a --> UC1
+UC6 <--> UC7
 UC6 <--> UC8
 UC6 <--> UC9
-UC6 <--> UC10
 
 
 u --> UC1
@@ -31,13 +31,11 @@ UC1 --> UC2
 UC2 <--> UC3
 UC2 <--> UC4
 UC2 <--> UC6
-UC4 <--> UC13
-UC3 --> UC13
-UC13 <--> UC14
-UC13 <--> UC12
-UC13 <--> UC11
-UC13 <--> UC5
-
-
+UC4 <--> UC12
+UC3 --> UC12
+UC12 <--> UC13
+UC12 <--> UC11
+UC12 <--> UC10
+UC12 <--> UC5
 
 @enduml
