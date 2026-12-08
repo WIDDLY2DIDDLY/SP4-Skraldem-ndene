@@ -30,8 +30,12 @@
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>26</version>
+        </dependency>
     </dependencies>
-
     <build>
         <!-- Same folders as SP3: code in src/, tests in tests/ -->
         <sourceDirectory>src</sourceDirectory>
