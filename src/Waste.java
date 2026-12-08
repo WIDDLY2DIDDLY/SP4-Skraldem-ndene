@@ -9,15 +9,28 @@ public class Waste {
 
     }
 
+    public Waste(String waste) {
+        this.waste = waste;
+        this.category = null;
+    }
+
     public String getWaste() {
         return waste;
     }
+
     public Category getCategory() {
         return category;
     }
 
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
     @Override
     public String toString() {
-        return waste;
+        if (category == null) {
+            return waste;
+        }
+        return waste + "-" + category;
     }
 }

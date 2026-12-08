@@ -35,6 +35,6 @@ public class Container {
 
     @Override
     public String toString(){
-        return "Container nr= " + this.number + "\n" + "Container color= " + this.color + "\n" + "Container category=";
+        return "Container nr= " + this.number + "\n" + "Container color= " + this.color + "\n" + "Container category=" + this.category;
     }
 }
