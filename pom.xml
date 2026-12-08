@@ -37,9 +37,8 @@
         </dependency>
     </dependencies>
     <build>
-        <!-- Same folders as SP3: code in src/, tests in tests/ -->
         <sourceDirectory>src</sourceDirectory>
-        <testSourceDirectory>tests</testSourceDirectory>
+        <testSourceDirectory>test</testSourceDirectory>
         <plugins>
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
