@@ -4,6 +4,7 @@ public class RecyclingStation {
 
     private String name;
     private String address;
+    private ArrayList<Container> containers = new ArrayList<>();
 
     public RecyclingStation(String name, String address) {
         this.name = name;
