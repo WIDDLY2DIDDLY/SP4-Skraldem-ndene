@@ -12,7 +12,7 @@ kate1000@stud.ek.dk
 Kadir C  
 muci1000@stud.ek.dk
 
-daniel a  
+Daniel A 
 daah1001@stud.ek.dk
 
 Christian B  
