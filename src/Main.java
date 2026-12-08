@@ -1,6 +1,5 @@
 public class Main {
-
-    void main(String[] args) {
-        System.out.println("SP4 Skraldemændene");
+    public static void main(String[] args){
+        new UI().displayUI();
     }
 }

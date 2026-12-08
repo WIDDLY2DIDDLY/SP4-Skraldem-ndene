@@ -6,17 +6,11 @@ import java.util.Scanner;
 
 public class FileIO {
 
-    public static void writeData(String path, String data, boolean append) throws IOException
-    {
-        FileWriter writer = new FileWriter(path);
-        if(append)
-        {
-            writer.append(data);
-            return;
+    public static void writeData(String path, String data, boolean append) throws IOException {
+        FileWriter writer = new FileWriter(path, append);
+            writer.write(data);
+            writer.close();
         }
-        writer.write(data);
-        writer.close();
-    }
 
     public static String readData(String path) throws FileNotFoundException
     {
