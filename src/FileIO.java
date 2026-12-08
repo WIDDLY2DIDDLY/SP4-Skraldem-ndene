@@ -2,6 +2,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class FileIO {
@@ -22,5 +23,25 @@ public class FileIO {
         }
         scan.close();
         return readData;
+    }
+
+    public ArrayList<Admin> readAdminData(String path){
+        ArrayList<Admin> admins = new ArrayList<>();
+        File file = new File(path);
+        try{
+            Scanner scan = new Scanner(file);
+            scan.nextLine();
+            while(scan.hasNext()){
+                String line = scan.nextLine();
+                String[] values = line.split(";");
+                String username = values[0].trim();
+                String password = values[1].trim();
+                Admin admin = new Admin(username,password);
+                admins.add(admin);
+            }
+        } catch (FileNotFoundException e){
+            System.out.println("File not found");
+        }
+        return admins;
     }
 }
