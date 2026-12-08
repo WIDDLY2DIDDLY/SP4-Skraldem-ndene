@@ -1,10 +1,12 @@
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 
+
 public class SortingApp {
 
     private ArrayList<RecyclingStation> stations = new ArrayList<>();
     private RecyclingStation currentStation;
+    private TrashList trashList = new TrashList();
 
     public void loadStations() {
         try {
@@ -25,4 +27,14 @@ public class SortingApp {
     public void selectStation(RecyclingStation station) {
         currentStation = station;
     }
+
+
+    public void newTrashList() {
+        trashList = new TrashList();
+    }
+
+
 }
+
+
+
