@@ -36,7 +36,8 @@ public class FileIO {
                 String[] values = line.split(";");
                 String username = values[0].trim();
                 String password = values[1].trim();
-                Admin admin = new Admin(username,password);
+                String address = values[2].trim();
+                Admin admin = new Admin(username,password,address);
                 admins.add(admin);
             }
         } catch (FileNotFoundException e){
