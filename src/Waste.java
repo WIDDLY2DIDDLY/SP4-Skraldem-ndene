@@ -1,9 +1,9 @@
 public class Waste {
 
     private String waste;
-    private Categories category;
+    private Category category;
 
-    public Waste(String waste, Categories category) {
+    public Waste(String waste, Category category) {
         this.waste = waste;
         this.category = category;
 
@@ -12,7 +12,7 @@ public class Waste {
     public String getWaste() {
         return waste;
     }
-    public Categories getCategory() {
+    public Category getCategory() {
         return category;
     }
 
