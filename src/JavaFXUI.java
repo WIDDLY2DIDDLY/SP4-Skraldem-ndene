@@ -30,7 +30,7 @@ public class JavaFXUI extends Application {
 
     private void startScreen() {
         Label title = new Label("Velkommen til Affaldssortering");
-        title.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 20px; -fx-font-weight: bold;");
 
         Button findStationBtn = new Button("Find Genbrugsplads");
         findStationBtn.setPrefWidth(200);
@@ -52,7 +52,7 @@ public class JavaFXUI extends Application {
 
     private void showFindStation() {
         Label title = new Label("Find Genbrugsplads");
-        title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 18px; -fx-font-weight: bold;");
 
         Button add = new Button("Ny Liste");
         add.setOnAction(e -> {
@@ -90,8 +90,8 @@ public class JavaFXUI extends Application {
     }
 
     private void showCreateNewList() {
-        Label title = new Label("Tilføj affald");
-        title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+        Label title = new Label("Tilføj Affald");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 18px; -fx-font-weight: bold;");
 
         TextField wasteInput = new TextField();
         wasteInput.setPromptText("Indtast affald");
@@ -184,7 +184,7 @@ public class JavaFXUI extends Application {
         popup.setTitle("Find Liste");
 
         Label title = new Label("Vælg Liste");
-        title.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 16px; -fx-font-weight: bold;");
 
         ListView<String> savedLists = new ListView<>();
         savedLists.setPrefHeight(180);
