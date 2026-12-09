@@ -201,7 +201,7 @@ public class JavaFXUI extends Application {
         openBtn.setOnAction(e -> {
             int selectedIndex = savedLists.getSelectionModel().getSelectedIndex();
             if (selectedIndex == -1) {
-                feedbackLabel.setText("Klik på en liste først!");
+                feedbackLabel.setText("Vælg en liste først!");
             } else {
                 feedbackLabel.setText("");
                 sortingapp.selectTrashList(selectedIndex);
