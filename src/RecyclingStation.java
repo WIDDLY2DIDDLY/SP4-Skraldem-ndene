@@ -17,4 +17,16 @@ public class RecyclingStation {
     }
 
     ArrayList<Admin> admins = new ArrayList<>();
+
+    public void addContainer(int number, String color, Category category, double posX, double posY){
+        containers.add(new Container(number, color, category, posX, posY));
+    }
+
+    public void removeContainer(Container container){
+        containers.remove(container);
+    }
+
+    public void moveContainer(Container container, double newX, double newY){
+        container.setPosition(newX, newY);
+    }
 }
