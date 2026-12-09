@@ -3,6 +3,7 @@ import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 
 public class FileIO {
@@ -25,8 +26,8 @@ public class FileIO {
         return readData;
     }
 
-    public ArrayList<Admin> readAdminData(String path){
-        ArrayList<Admin> admins = new ArrayList<>();
+    public HashMap<String, Admin> readAdminData(String path){
+        HashMap<String, Admin> admins = new HashMap<>();
         File file = new File(path);
         try{
             Scanner scan = new Scanner(file);
@@ -38,7 +39,7 @@ public class FileIO {
                 String password = values[1].trim();
                 String address = values[2].trim();
                 Admin admin = new Admin(username,password,address);
-                admins.add(admin);
+                admins.put(username, admin);
             }
         } catch (FileNotFoundException e){
             System.out.println("File not found");

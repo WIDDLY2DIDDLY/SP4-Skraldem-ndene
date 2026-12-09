@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.HashMap;
 
 
 public class SortingApp {
@@ -11,6 +12,7 @@ public class SortingApp {
     private RecyclingStation currentStation;
     private TrashList trashList = new TrashList();
     private List<TrashList> trashLists = new ArrayList<>();
+    private Admin admin;
 
     public void loadStations() {
         try {
@@ -71,7 +73,7 @@ public class SortingApp {
             int numberOfLists = Integer.parseInt(lines[0].trim());
             int lineIndex = 1;
 
-            for (int i = 0; i < numberOfLists; i++); {
+            for (int i = 0; i < numberOfLists; i++) {
                 TrashList currentList = new TrashList();
                 int numberOfWaste = Integer.parseInt(lines[lineIndex].trim());
                 lineIndex++;
@@ -126,6 +128,34 @@ public class SortingApp {
             System.out.println("Ugyldigt valg.");
         }
     }
+
+
+    public boolean adminLogin(String username, String password){
+        FileIO fileIO = new FileIO();
+        HashMap<String, Admin> admins = fileIO.readAdminData("data/AdminLogIn.csv");
+
+        Admin searchedAdmin = admins.get(username);
+
+        if(searchedAdmin != null && searchedAdmin.getPassword().equals(password)){
+            this.admin = searchedAdmin;
+            return true;
+        }
+
+        return false;
+    }
+
+    public void adminLogout(){
+        this.admin = null;
+    }
+
+    public boolean isAdminLoggedIn(){
+        if(this.admin != null){
+            return true;
+        }
+
+        return false;
+    }
+
 }
 
 
