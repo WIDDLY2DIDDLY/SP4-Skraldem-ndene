@@ -173,6 +173,13 @@ public class SortingApp {
         return false;
     }
 
+    public List<TrashList> getTrashLists() {
+        return trashLists;
+    }
+
+    public TrashList getTrashList() {
+        return trashList;
+    }
 }
 
 

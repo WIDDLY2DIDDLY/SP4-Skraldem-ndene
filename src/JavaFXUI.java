@@ -14,12 +14,13 @@ import javafx.stage.Stage;
 
 public class JavaFXUI extends Application {
     private Stage stage;
+    private SortingApp sortingapp = new SortingApp();
 
     @Override
     public void start(Stage stage) {
         this.stage = stage;
         this.stage.setTitle("Affaldssortering");
-
+        sortingapp.loadTrashList();
         startScreen();
 
         this.stage.show();
@@ -55,11 +56,12 @@ public class JavaFXUI extends Application {
         title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
         Button add = new Button("Ny liste");
-        add.setOnAction(e->{
+        add.setOnAction(e -> {
             showCreateNewList();
         });
 
         Button load = new Button("Find liste");
+        load.setDisable(sortingapp.getTrashli);
 
         Button admin = new Button("Admin");
 
@@ -169,7 +171,8 @@ public class JavaFXUI extends Application {
     private void showAdminLogin() {
 
     }
-    private void showTrashlist(){
+
+    private void showTrashlist() {
         TrashList trashList = new TrashList();
     }
 
