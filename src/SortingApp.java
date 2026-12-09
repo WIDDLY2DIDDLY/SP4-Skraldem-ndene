@@ -1,5 +1,8 @@
 import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
 
 public class SortingApp {
@@ -7,6 +10,7 @@ public class SortingApp {
     private ArrayList<RecyclingStation> stations = new ArrayList<>();
     private RecyclingStation currentStation;
     private TrashList trashList = new TrashList();
+    private List<TrashList> trashLists = new ArrayList<>();
 
     public void loadStations() {
         try {
@@ -28,12 +32,100 @@ public class SortingApp {
         currentStation = station;
     }
 
-
     public void newTrashList() {
         trashList = new TrashList();
+        trashLists.add(trashList);
     }
 
+    public void saveTrashList(){
+        StringBuilder data = new StringBuilder();
 
+        data.append(trashLists.size()).append("\n");
+
+        for (TrashList list : trashLists) {
+            data.append(list.getWasteList().size()).append("\n");
+
+            for (Waste waste : list.getWasteList()) {
+                data.append(waste.getWaste()).append(";");
+
+                if (waste.getCategory() != null) {
+                    data.append(waste.getCategory().name());
+                }
+
+                data.append("\n");
+            }
+        }
+        try {
+            FileIO.writeData("data/TrashList", data.toString(), false);
+            System.out.println("Affaldsliste gemt.");
+        } catch (IOException e) {
+            System.out.println("Kunne ikke gemme affaldsliste.");
+        }
+    }
+
+    public void loadTrashList(){
+        try {
+            String data = FileIO.readData("data/TrashList");
+            String[] lines = data.split("\n");
+            trashLists.clear();
+            int numberOfLists = Integer.parseInt(lines[0].trim());
+            int lineIndex = 1;
+
+            for (int i = 0; i < numberOfLists; i++); {
+                TrashList currentList = new TrashList();
+                int numberOfWaste = Integer.parseInt(lines[lineIndex].trim());
+                lineIndex++;
+
+                for (int j = 0; j < numberOfWaste; j++) {
+                    String[] parts = lines[lineIndex].split(";", 2);
+
+                    if (parts.length == 2 && !parts[1].isEmpty()) {
+                        currentList.addWaste(parts[0], Category.valueOf(parts[1]));
+                    } else {
+                        currentList.addWaste(parts[0], null);
+                    }
+                    lineIndex++;
+                }
+                trashLists.add(currentList);
+            }
+            if (!trashLists.isEmpty()) {
+                trashList = trashLists.get(0);
+            }
+            System.out.println("Affaldsliste indlæst.");
+        } catch (FileNotFoundException e) {
+            System.out.println("Kunne ikke indlæse affaldsliste filen");
+        }
+    }
+
+    public void showTrashList(){
+        if (trashLists.isEmpty()) {
+            System.out.println("Der findes ingen affaldsliste.");
+            return;
+        }
+        for (int i = 0; i < trashLists.size(); i++) {
+            System.out.println("Affaldsliste " + (i + 1));
+        }
+    }
+
+    public void selectTrashList(){
+        showTrashList();
+
+        if (trashLists.isEmpty()) {
+            return;
+        }
+        Scanner scan = new Scanner(System.in);
+
+        System.out.println("Vælg affaldsliste:");
+
+        int choice = scan.nextInt();
+
+        if (choice >= 1 && choice <= trashLists.size()) {
+            trashList = trashLists.get(choice - 1);
+            System.out.println("Affaldsliste valgt.");
+        } else {
+            System.out.println("Ugyldigt valg.");
+        }
+    }
 }
 
 
