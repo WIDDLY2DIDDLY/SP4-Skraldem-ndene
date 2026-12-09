@@ -13,6 +13,8 @@ public class SortingApp {
     private TrashList trashList = new TrashList();
     private List<TrashList> trashLists = new ArrayList<>();
     private Admin admin;
+    private WasteGuide wasteGuide = new WasteGuide();
+    private AgentAPI agentAPI = new AgentAPI();
 
     public void loadStations() {
         try {
@@ -126,6 +128,21 @@ public class SortingApp {
             System.out.println("Affaldsliste valgt.");
         } else {
             System.out.println("Ugyldigt valg.");
+        }
+    }
+
+    public void sortTrashList() {
+        for (Waste waste : trashList.getWasteList()) {
+            Category category = wasteGuide.lookup(waste.getWaste());
+
+            if (category == null) {
+                category = agentAPI.askAI(waste.getWaste());
+
+                if (category != Category.SPØRG_PERSONALET_PÅ_GENBRUGSPLADSEN) {
+                    wasteGuide.add(waste.getWaste(), category);
+                }
+            }
+            waste.setCategory(category);
         }
     }
 
