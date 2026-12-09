@@ -53,6 +53,9 @@ public class JavaFXUI extends Application {
         title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
         Button add = new Button("Ny liste");
+        add.setOnAction(e->{
+            showCreateNewList();
+        });
 
         Button load = new Button("Find liste");
 
@@ -65,6 +68,7 @@ public class JavaFXUI extends Application {
 
         VBox centerMenu = new VBox(15, title, add, load, backBtn);
         centerMenu.setAlignment(Pos.CENTER);
+
         HBox topBar = new HBox(15, admin);
         topBar.setAlignment(Pos.TOP_RIGHT);
         topBar.setPadding(new Insets(10));
@@ -79,7 +83,29 @@ public class JavaFXUI extends Application {
     }
 
     private void showCreateNewList() {
+        Label title = new Label("Tilføj affald");
+        title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
+        Button addWaste = new Button ("Tilføj");
+        Button clearList = new Button ("Ryd");
+
+        Button removeWaste = new Button ("Fjern");
+        removeWaste.setOnAction();
+
+
+        Button backBtn = new Button("Tilbage");
+        backBtn.setOnAction(e -> {
+            showFindStation();
+        });
+
+        HBox Centermenu = new HBox(15, addWaste, removeWaste, clearList);
+        Centermenu.setAlignment(Pos.CENTER);
+
+        BorderPane root = new BorderPane();
+        root.setCenter(Centermenu);
+
+        Scene scene = new Scene(root, 650, 450);
+        stage.setScene(scene);
     }
 
     private void showLoadTrashList() {
@@ -88,6 +114,9 @@ public class JavaFXUI extends Application {
 
     private void showAdminLogin() {
 
+    }
+    private void showTrashlist(){
+        TrashList trashList = new TrashList();
     }
 
 }
