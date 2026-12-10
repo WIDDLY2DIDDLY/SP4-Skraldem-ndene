@@ -41,10 +41,17 @@ public class SortingApp {
         trashLists.add(trashList);
     }
 
-    public void saveTrashList(){
+    public void removeEmptyTrashLists() {
+        trashLists.removeIf(list -> list.getWasteList().isEmpty());
+    }
+
+    public void saveTrashList() {
         StringBuilder data = new StringBuilder();
 
         for (TrashList list : trashLists) {
+            if (list.getWasteList().isEmpty()) {
+                continue;
+            }
             data.append("#LIST\n");
 
             for (Waste waste : list.getWasteList()) {
@@ -66,7 +73,7 @@ public class SortingApp {
         }
     }
 
-    public void loadTrashList(){
+    public void loadTrashList() {
         try {
             String data = FileIO.readData("data/TrashList");
             trashLists.clear();
@@ -97,7 +104,7 @@ public class SortingApp {
         }
     }
 
-    public void showTrashList(){
+    public void showTrashList() {
         if (trashLists.isEmpty()) {
             System.out.println("Der findes ingen affaldsliste.");
             return;
@@ -107,7 +114,7 @@ public class SortingApp {
         }
     }
 
-    public void selectTrashList(){
+    public void selectTrashList() {
         showTrashList();
 
         if (trashLists.isEmpty()) {
@@ -143,13 +150,13 @@ public class SortingApp {
     }
 
 
-    public boolean adminLogin(String username, String password){
+    public boolean adminLogin(String username, String password) {
         FileIO fileIO = new FileIO();
         HashMap<String, Admin> admins = fileIO.readAdminData("data/AdminLogIn.csv");
 
         Admin searchedAdmin = admins.get(username);
 
-        if(searchedAdmin != null && searchedAdmin.getPassword().equals(password)){
+        if (searchedAdmin != null && searchedAdmin.getPassword().equals(password)) {
             this.admin = searchedAdmin;
             return true;
         }
@@ -157,18 +164,31 @@ public class SortingApp {
         return false;
     }
 
-    public void adminLogout(){
+    public void adminLogout() {
         this.admin = null;
     }
 
-    public boolean isAdminLoggedIn(){
-        if(this.admin != null){
+    public boolean isAdminLoggedIn() {
+        if (this.admin != null) {
             return true;
         }
 
         return false;
     }
 
+    public List<TrashList> getTrashLists() {
+        return trashLists;
+    }
+
+    public TrashList getTrashList() {
+        return trashList;
+    }
+
+    public void selectTrashList(int index) {
+        if (index >= 0 && index < trashLists.size()) {
+            trashList = trashLists.get(index);
+        }
+    }
 }
 
 
