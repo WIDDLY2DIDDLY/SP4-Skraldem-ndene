@@ -111,7 +111,9 @@ public class JavaFXUI extends Application {
         addWaste.setOnAction(e -> {
             String text = wasteInput.getText().trim();
             if (text.isEmpty()) {
-                feedbackLabel.setText("Din affaldsliste er tom!");
+                feedbackLabel.setText("Skriv noget affald først!");
+            } else if (text.contains(";")) {
+                feedbackLabel.setText("Affald må ikke indeholde ;");
             } else {
                 sortingapp.getTrashList().addWaste(text, null);
                 sortingapp.saveTrashList();
@@ -144,6 +146,7 @@ public class JavaFXUI extends Application {
 
         Button backBtn = new Button("Tilbage");
         backBtn.setOnAction(e -> {
+            sortingapp.removeEmptyTrashLists();
             sortingapp.saveTrashList();
             showFindStation();
         });
@@ -235,10 +238,6 @@ public class JavaFXUI extends Application {
 
     private void showAdminLogin() {
 
-    }
-
-    private void showTrashlist() {
-        TrashList trashList = new TrashList();
     }
 
 }

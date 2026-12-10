@@ -41,14 +41,18 @@ public class SortingApp {
         trashLists.add(trashList);
     }
 
-    public void saveTrashList() {
+    public void removeEmptyTrashLists() {
         trashLists.removeIf(list -> list.getWasteList().isEmpty());
+    }
+
+    public void saveTrashList() {
         StringBuilder data = new StringBuilder();
 
-        data.append(trashLists.size()).append("\n");
-
         for (TrashList list : trashLists) {
-            data.append(list.getWasteList().size()).append("\n");
+            if (list.getWasteList().isEmpty()) {
+                continue;
+            }
+            data.append("#LIST\n");
 
             for (Waste waste : list.getWasteList()) {
                 data.append(waste.getWaste()).append(";");
@@ -59,6 +63,7 @@ public class SortingApp {
 
                 data.append("\n");
             }
+            data.append("#END\n");
         }
         try {
             FileIO.writeData("data/TrashList", data.toString(), false);
@@ -71,39 +76,31 @@ public class SortingApp {
     public void loadTrashList() {
         try {
             String data = FileIO.readData("data/TrashList");
-            if (data.trim().isEmpty()) {
-                return;
-            }
-            String[] lines = data.split("\n");
             trashLists.clear();
-            int numberOfLists = Integer.parseInt(lines[0].trim());
-            int lineIndex = 1;
+            TrashList currentList = null;
+            String[] lines = data.split("\n");
 
-            for (int i = 0; i < numberOfLists; i++) {
-                TrashList currentList = new TrashList();
-                int numberOfWaste = Integer.parseInt(lines[lineIndex].trim());
-                lineIndex++;
-
-                for (int j = 0; j < numberOfWaste; j++) {
-                    String[] parts = lines[lineIndex].split(";", 2);
-
+            for (String line : lines) {
+                if (line.equals("#LIST")) {
+                    currentList = new TrashList();
+                    trashLists.add(currentList);
+                } else if (line.equals("#END")) {
+                    currentList = null;
+                } else if (currentList != null && !line.isEmpty()) {
+                    String[] parts = line.split(";", 2);
                     if (parts.length == 2 && !parts[1].isEmpty()) {
                         currentList.addWaste(parts[0], Category.valueOf(parts[1]));
                     } else {
                         currentList.addWaste(parts[0], null);
                     }
-                    lineIndex++;
                 }
-                trashLists.add(currentList);
             }
             if (!trashLists.isEmpty()) {
                 trashList = trashLists.get(0);
             }
-            System.out.println("Affaldsliste indlæst.");
+            System.out.println("Affaldslister indlæst.");
         } catch (FileNotFoundException e) {
-            System.out.println("Kunne ikke indlæse affaldsliste filen");
-        } catch (NumberFormatException e) {
-            System.out.println("");
+            System.out.println("Kunne ikke indlæse affaldsliste filen.");
         }
     }
 
