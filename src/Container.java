@@ -2,11 +2,14 @@ public class Container {
     private int number;
     private String color;
     private Category category;
+    private double[] position = new double[2];
 
-    public Container(int number, String color, Category category){
+    public Container(int number, String color, Category category, double posX, double posY){
         this.number = number;
         this.color = color;
         this.category = category;
+        this.position[0] = posX;
+        this.position[1] = posY;
     }
 
     public int getNumber(){
@@ -31,6 +34,15 @@ public class Container {
 
     public void setCategory(Category input){
         this.category = input;
+    }
+
+    public double[] getPosition(){
+        return position;
+    }
+
+    public void setPosition(double posX, double posY){
+        this.position[0] = posX;
+        this.position[1] = posY;
     }
 
     @Override
