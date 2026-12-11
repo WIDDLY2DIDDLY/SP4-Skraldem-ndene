@@ -1,2 +1,2 @@
 Name / Address / Containers "Number, Color, Category, posX, posY"
-BrøndbyGenbrug;Sydgårdsvej 21;1, blå, metal, 100.0, 50.0; 2, rød, træ, 120.0, 55.0
+BrøndbyGenbrug;Sydgårdsvej 21;1, rød, FARLIGT_AFFALD, 100.0, 50.0; 2, sort, KABLER, 120.0, 55.0
