@@ -169,7 +169,7 @@ public class SortingApp {
 
     public boolean adminLogin(String username, String password) {
         FileIO fileIO = new FileIO();
-        HashMap<String, Admin> admins = fileIO.readAdminData("data/AdminLogIn.csv");
+        HashMap<String, Admin> admins = fileIO.readAdminData("data/AdminLogIn");
 
         Admin searchedAdmin = admins.get(username);
 
