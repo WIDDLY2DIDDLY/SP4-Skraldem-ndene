@@ -21,7 +21,24 @@ public class SortingApp {
             String[] lines = FileIO.readData("data/RecyclingStation").split("\n");
             for (int i = 1; i < lines.length; i++) {
                 String[] parts = lines[i].split(";");
-                stations.add(new RecyclingStation(parts[0], parts[1]));
+                RecyclingStation station = new RecyclingStation(parts[0], parts[1]);
+
+                //Siden vi ved at det altid er containers efter anden ; seperation, starter vi så også dér til container loop creations
+                for (int c = 2; c < parts.length; c++){
+                    String[] containerData = parts[c].split(","); //"Number, Color, Category, posX, posY"
+
+                    int number = Integer.parseInt(containerData[0].trim());
+                    String color = containerData[1].trim();
+                    Category category = Category.valueOf(containerData[2].toUpperCase().trim());
+                    double posX = Double.parseDouble(containerData[3].trim());
+                    double posY = Double.parseDouble(containerData[4].trim());
+
+                    station.addContainer(number, color, category, posX, posY);
+                }
+
+                stations.add(station);
+
+
             }
         } catch (FileNotFoundException e) {
             System.out.println("Could not find the recycling station file.");
