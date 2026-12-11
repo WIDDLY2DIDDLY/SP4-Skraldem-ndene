@@ -12,6 +12,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.scene.control.PasswordField;
 
 
 public class JavaFXUI extends Application {
@@ -67,6 +68,10 @@ public class JavaFXUI extends Application {
         });
 
         Button admin = new Button("Admin");
+        admin.setOnAction(e->{
+            showAdminLogin();
+        });
+
 
         Button backBtn = new Button("Tilbage");
         backBtn.setOnAction(e -> {
@@ -237,6 +242,62 @@ public class JavaFXUI extends Application {
     }
 
     private void showAdminLogin() {
+        Stage popup = new Stage();
+        popup.initOwner(stage);
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle("Admin Login");
+
+        Label title = new Label("Log ind");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 15px; -fx-font-weight: bold;");
+        Label feedbackLabel = new Label("");
+        feedbackLabel.setStyle("-fx-text-fill: red;");
+
+        TextField usernameInput = new TextField();
+        usernameInput.setPromptText("Brugernavn");
+        usernameInput.setStyle("-fx-font-size: 12px;");
+        usernameInput.setMaxWidth(150);
+
+        PasswordField passwordInput = new PasswordField();
+        passwordInput.setPromptText("Adgangskode");
+        passwordInput.setStyle("-fx-font-size: 12px;");
+        passwordInput.setMaxWidth(150);
+
+        Button loginBtn = new Button("Log ind");
+        loginBtn.setOnAction(e -> {
+            String username = usernameInput.getText().trim();
+            String password = passwordInput.getText().trim();
+            if (username.isEmpty() || password.isEmpty()) {
+                feedbackLabel.setText("Udfyld både brugernavn og adgangskode!");
+            } else if (sortingapp.adminLogin(username, password)) {
+                feedbackLabel.setText("");
+                System.out.println("Admin logget ind");
+                popup.close();
+            } else {
+                feedbackLabel.setText("Forkert brugernavn eller adgangskode!");
+                passwordInput.clear();
+            }
+        });
+        Button cancelBtn = new Button("Annuller");
+        cancelBtn.setOnAction(e -> {
+            popup.close();
+        });
+
+        VBox centerBox = new VBox(10, title, usernameInput, passwordInput, feedbackLabel);
+        centerBox.setAlignment(Pos.CENTER);
+        centerBox.setPadding(new Insets(15));
+
+        BorderPane bottomBar = new BorderPane();
+        bottomBar.setLeft(cancelBtn);
+        bottomBar.setRight(loginBtn);
+        bottomBar.setPadding(new Insets(0, 15, 15, 15));
+
+        BorderPane root = new BorderPane();
+        root.setCenter(centerBox);
+        root.setBottom(bottomBar);
+
+        Scene adminScene = new Scene(root, 300, 210);
+        popup.setScene(adminScene);
+        popup.showAndWait();
 
     }
 
