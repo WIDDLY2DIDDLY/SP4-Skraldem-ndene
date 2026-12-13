@@ -3,16 +3,12 @@ import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.scene.control.PasswordField;
 
 
 public class JavaFXUI extends Application {
@@ -69,7 +65,7 @@ public class JavaFXUI extends Application {
         });
 
         Button admin = new Button("Admin");
-        admin.setOnAction(e->{
+        admin.setOnAction(e -> {
             showAdminLogin();
         });
 
@@ -163,6 +159,8 @@ public class JavaFXUI extends Application {
                 feedbackLabel.setText("Tilføj et stykke affald først!");
             } else {
                 feedbackLabel.setText("");
+                sortingapp.sortTrashList();
+                sortingapp.saveTrashList();
             }
         });
 
@@ -273,6 +271,7 @@ public class JavaFXUI extends Application {
                 feedbackLabel.setText("");
                 System.out.println("Admin logget ind");
                 popup.close();
+                showAdminScreen();
             } else {
                 feedbackLabel.setText("Forkert brugernavn eller adgangskode!");
                 passwordInput.clear();
@@ -302,4 +301,79 @@ public class JavaFXUI extends Application {
 
     }
 
+    private void showAdminScreen() {
+        RecyclingStation station = sortingapp.getCurrentStation();
+        Label title = new Label("Panel –  "+ "" + station.getName());
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 18px; -fx-font-weight: bold;");
+
+        ComboBox<Category> categoryBox = new ComboBox<>();
+        categoryBox.getItems().addAll(Category.values());
+        categoryBox.getItems().removeAll(
+                Category.VI_MODTAGER_IKKE,
+                Category.SPØRG_PERSONALET_PÅ_GENBRUGSPLADSEN);
+        categoryBox.setPromptText("Vælg kategori");
+        categoryBox.setMaxWidth(350);
+
+        Label feedbackLabel = new Label("");
+        feedbackLabel.setStyle("-fx-text-fill: red;");
+
+        ListView<String> viewContainers = new ListView<>();
+        viewContainers.setMaxWidth(350);
+        viewContainers.setPrefHeight(190);
+
+        if (station != null) {
+            for (Container c : station.getContainers()) {
+                viewContainers.getItems().add(c.getCategory().toString());
+            }
+        }
+
+        Button addContainer = new Button("Tilføj");
+        addContainer.setOnAction(e -> {
+            Category chosen = categoryBox.getValue();
+            if (chosen == null) {
+                feedbackLabel.setText("Vælg en kategori først!");
+            } else if (station != null) {
+                station.addContainer(chosen);
+                viewContainers.getItems().add(chosen.toString());
+                categoryBox.setValue(null);
+                feedbackLabel.setText("");
+            }
+        });
+
+        Button removeContainer = new Button("Fjern");
+        removeContainer.setOnAction(e -> {
+            int selectedIndex = viewContainers.getSelectionModel().getSelectedIndex();
+            if (selectedIndex == -1) {
+                feedbackLabel.setText("Vælg en container først!");
+            } else if (station != null) {
+                Container toRemove = station.getContainers().get(selectedIndex);
+                station.removeContainer(toRemove);
+                viewContainers.getItems().remove(selectedIndex);
+                feedbackLabel.setText("");
+            }
+        });
+        Button logoutBtn = new Button("Log ud");
+        logoutBtn.setOnAction(e -> {
+            sortingapp.adminLogout();
+            showFindStation();
+        });
+
+        HBox buttonRow = new HBox(15, addContainer, removeContainer);
+        buttonRow.setAlignment(Pos.CENTER);
+
+        VBox centerMenu = new VBox(10, title, categoryBox, feedbackLabel, buttonRow, viewContainers);
+        centerMenu.setAlignment(Pos.CENTER);
+        centerMenu.setPadding(new Insets(15));
+
+        BorderPane topBar = new BorderPane();
+        topBar.setLeft(logoutBtn);
+        topBar.setPadding(new Insets(10, 15, 15, 15));
+
+        BorderPane root = new BorderPane();
+        root.setCenter(centerMenu);
+        root.setTop(topBar);
+
+        Scene scene = new Scene(root, 650, 450);
+        stage.setScene(scene);
+    }
 }

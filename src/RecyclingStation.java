@@ -24,6 +24,10 @@ public class RecyclingStation {
         containers.add(new Container(number, color, category, posX, posY));
     }
 
+    public void addContainer (Category category){
+        addContainer(0,"",category,0.0,0.0);
+    }
+
     public void removeContainer(Container container){
         containers.remove(container);
     }
