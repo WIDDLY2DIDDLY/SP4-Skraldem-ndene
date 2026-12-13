@@ -24,6 +24,7 @@ public class JavaFXUI extends Application {
         this.stage = stage;
         this.stage.setTitle("Affaldssortering");
         sortingapp.loadTrashList();
+        sortingapp.loadStations();
         startScreen();
 
         this.stage.show();

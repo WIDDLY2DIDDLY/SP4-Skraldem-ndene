@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RecyclingStation {
-//tilføj getter metoder til name, adress og listcontainer.
+
     private String name;
     private String address;
     private ArrayList<Container> containers = new ArrayList<>();
@@ -41,7 +41,7 @@ public class RecyclingStation {
         return address;
     }
 
-    public ArrayList<Container> getContainers(){
+    public List<Container> getContainers(){
         return containers;
     }
 
