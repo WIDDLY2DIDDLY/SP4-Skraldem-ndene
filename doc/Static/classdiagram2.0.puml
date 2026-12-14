@@ -1,0 +1,170 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class SortingApp {
+    - ArrayList<RecyclingStation> stations
+    - RecyclingStation currentStation
+    - TrashList trashList
+    - List<TrashList> trashLists
+    - Admin admin
+    - WasteGuide wasteGuide
+    - AgentAPI agentAPI
+
+    + void loadStations()
+    + ArrayList<RecyclingStation> getStations()
+    + void selectStation(RecyclingStation station)
+    + void newTrashList()
+    + void removeEmptyTrashLists()
+    + void saveTrashList()
+    + void loadTrashList()
+    + void showTrashList()
+    + void selectTrashList()
+    + void sortTrashList()
+    + boolean adminLogin(String username, String password)
+    + void adminLogout()
+    + boolean isAdminLoggedIn()
+    + List<TrashList> getTrashLists()
+    + TrashList getTrashList()
+    + void selectTrashList(int index)
+}
+class UI {
+    - Scanner input
+    - SortingApp sortingApp
+    ~ boolean shutdown
+
+    + void displayUI()
+    - void showOptions()
+    + void showStations()
+    - int readChoice()
+    + void exitApp()
+}
+
+class Container {
+    - int number
+    - String color
+    - Category category
+    - double[] position
+
+    + Container(int number, String color, Category category, double posX, double posY)
+    + int getNumber()
+    + void setNumber(int input)
+    + String getColor()
+    + void setColor(String input)
+    + Category getCategory()
+    + void setCategory(Category input)
+    + double[] getPosition()
+    + void setPosition(double posX, double posY)
+    + String toString()
+}
+class RecyclingStation {
+    - String name
+    - String address
+    - ArrayList<Container> containers
+    ~ ArrayList<Admin> admins
+
+    + RecyclingStation(String name, String address)
+    + String toString()
+    + void addContainer(int number, String color, Category category, double posX, double posY)
+    + void removeContainer(Container container)
+    + void moveContainer(Container container, double newX, double newY)
+}
+class TrashList {
+    - List<Waste> wasteList
+
+    + TrashList()
+    + void addWaste(String waste, Category category)
+    + void removeWaste(String waste)
+    + void clearList()
+    + List<Waste> getWasteList()
+}
+class AgentAPI{
++ Category askAI(String waste)
+}
+class WasteGuide {
+    - HashMap<String, Category> guide
+
+    + WasteGuide()
+    + void load()
+    + Category lookup(String waste)
+    + void add(String waste, Category category)
+}
+class Waste {
+    - String waste
+    - Category category
+
+    + Waste(String waste, Category category)
+    + Waste(String waste)
+    + String getWaste()
+    + Category getCategory()
+    + void setCategory(Category category)
+    + String toString()
+}
+class Admin {
+    - String username
+    - String password
+    - String address
+
+    + Admin(String username, String password, String address)
+    + String getUsername()
+    + void setUsername(String input)
+    + String getPassword()
+    + void setPassword(String input)
+    + String getAddress()
+    + void setAddress(String input)
+    + boolean checkPassword(String inputPassword)
+}
+class FileIO {
+    + {static} void writeData(String path, String data, boolean append) throws IOException
+    + {static} String readData(String path) throws FileNotFoundException
+    + HashMap<String, Admin> readAdminData(String path)
+}
+enum Category {
+REST_EFTER_SORTERING
+POLSTREDE_MØBLER
+SPÅNPLADE
+BETON_OG_NATURSTEN
+GASBETON_OG_UGLASERET_TEGL
+GIPS
+ASFALT
+PLANGLAS
+HÅRD_PLAST
+PALLER
+JORD
+HAVEAFFALD
+KERAMIK_OG_PORCELÆN_OG_STENTØJ
+ETERNIT_OG_IKKE_STØVENDE_ASBEST
+DEPONI
+BEHANDLET_TRÆ
+TRYKIMPRÆGNERET_TRÆ
+STENULD
+GLASULD
+FLAMINGO
+PAPIR_TIL_MAKULERING
+...
+}
+
+class Main{
++{static} void main (String[] args)
+
+}
+
+UI o-- SortingApp
+SortingApp o-- RecyclingStation
+RecyclingStation o.. Admin
+SortingApp --> TrashList
+Admin ..> Category
+AgentAPI ..> Category
+RecyclingStation *-- Container
+SortingApp ..> FileIO
+TrashList *-- Waste
+Main ..> UI:uses
+SortingApp ..> AgentAPI
+SortingApp --> WasteGuide
+WasteGuide ..> FileIO
+WasteGuide ..> Category
+Container --> Category
+
+
+
+
+@enduml

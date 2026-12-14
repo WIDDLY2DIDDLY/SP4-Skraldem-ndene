@@ -17,14 +17,17 @@ public class SortingApp {
     private AgentAPI agentAPI = new AgentAPI();
 
     public void loadStations() {
+        stations.clear();
         try {
             String[] lines = FileIO.readData("data/RecyclingStation").split("\n");
+
             for (int i = 1; i < lines.length; i++) {
                 String[] parts = lines[i].split(";");
                 RecyclingStation station = new RecyclingStation(parts[0], parts[1]);
 
+
                 //Siden vi ved at det altid er containers efter anden ; seperation, starter vi så også dér til container loop creations
-                for (int c = 2; c < parts.length; c++){
+                for (int c = 2; c < parts.length; c++) {
                     String[] containerData = parts[c].split(","); //"Number, Color, Category, posX, posY"
 
                     int number = Integer.parseInt(containerData[0].trim());
@@ -38,8 +41,11 @@ public class SortingApp {
 
                 stations.add(station);
 
-
             }
+            if (!stations.isEmpty()) {
+                currentStation = stations.get(0);
+            }
+            System.out.println("Genbrugspladser indlæst.");
         } catch (FileNotFoundException e) {
             System.out.println("Could not find the recycling station file.");
         }
@@ -47,6 +53,10 @@ public class SortingApp {
 
     public ArrayList<RecyclingStation> getStations() {
         return stations;
+    }
+
+    public RecyclingStation getCurrentStation() {
+        return currentStation;
     }
 
     public void selectStation(RecyclingStation station) {
@@ -153,6 +163,9 @@ public class SortingApp {
 
     public void sortTrashList() {
         for (Waste waste : trashList.getWasteList()) {
+            if (waste.getCategory() != null) {
+                continue;
+            }
             Category category = wasteGuide.lookup(waste.getWaste());
 
             if (category == null) {
@@ -175,9 +188,14 @@ public class SortingApp {
 
         if (searchedAdmin != null && searchedAdmin.getPassword().equals(password)) {
             this.admin = searchedAdmin;
+            for (RecyclingStation station : stations) {
+                if (station.getAddress().equalsIgnoreCase(searchedAdmin.getAddress())) {
+                    this.currentStation = station;
+                    break;
+                }
+            }
             return true;
         }
-
         return false;
     }
 
