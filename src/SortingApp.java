@@ -68,10 +68,6 @@ public class SortingApp {
         trashLists.add(trashList);
     }
 
-    public void removeEmptyTrashLists() {
-        trashLists.removeIf(list -> list.getWasteList().isEmpty());
-    }
-
     public void saveTrashList() {
         StringBuilder data = new StringBuilder();
 
@@ -138,26 +134,6 @@ public class SortingApp {
         }
         for (int i = 0; i < trashLists.size(); i++) {
             System.out.println("Affaldsliste " + (i + 1));
-        }
-    }
-
-    public void selectTrashList() {
-        showTrashList();
-
-        if (trashLists.isEmpty()) {
-            return;
-        }
-        Scanner scan = new Scanner(System.in);
-
-        System.out.println("Vælg affaldsliste:");
-
-        int choice = scan.nextInt();
-
-        if (choice >= 1 && choice <= trashLists.size()) {
-            trashList = trashLists.get(choice - 1);
-            System.out.println("Affaldsliste valgt.");
-        } else {
-            System.out.println("Ugyldigt valg.");
         }
     }
 

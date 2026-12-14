@@ -32,8 +32,8 @@ public class JavaFXUI extends Application {
     public void start(Stage stage) {
         this.stage = stage;
         this.stage.setTitle("Affaldssortering");
-        sortingapp.loadTrashList();
-        sortingapp.loadStations();
+        sortingApp.loadTrashList();
+        sortingApp.loadStations();
         startScreen();
 
         this.stage.show();
@@ -407,7 +407,7 @@ public class JavaFXUI extends Application {
             String password = passwordInput.getText().trim();
             if (username.isEmpty() || password.isEmpty()) {
                 feedbackLabel.setText("Udfyld både brugernavn og adgangskode!");
-            } else if (sortingapp.adminLogin(username, password)) {
+            } else if (sortingApp.adminLogin(username, password)) {
                 feedbackLabel.setText("");
                 System.out.println("Admin logget ind");
                 popup.close();
@@ -442,7 +442,7 @@ public class JavaFXUI extends Application {
     }
 
     private void showAdminScreen() {
-        RecyclingStation station = sortingapp.getCurrentStation();
+        RecyclingStation station = sortingApp.getCurrentStation();
         Label title = new Label("Panel –  "+ "" + station.getName());
         title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 18px; -fx-font-weight: bold;");
 
@@ -494,7 +494,7 @@ public class JavaFXUI extends Application {
         });
         Button logoutBtn = new Button("Log ud");
         logoutBtn.setOnAction(e -> {
-            sortingapp.adminLogout();
+            sortingApp.adminLogout();
             showFindStation();
         });
 
