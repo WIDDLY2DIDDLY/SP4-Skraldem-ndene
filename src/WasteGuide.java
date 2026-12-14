@@ -11,7 +11,6 @@ public class WasteGuide {
     public WasteGuide() {
         load();
     }
-
     public void load() {
         try {
             String[] lines = FileIO.readData("data/WasteGuide").split("\\R");
