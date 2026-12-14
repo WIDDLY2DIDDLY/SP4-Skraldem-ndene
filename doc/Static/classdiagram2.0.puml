@@ -11,32 +11,34 @@ class SortingApp {
     - AgentAPI agentAPI
 
     + void loadStations()
-    + ArrayList<RecyclingStation> getStations()
-    + void selectStation(RecyclingStation station)
+    + RecyclingStation getCurrentStation()
     + void newTrashList()
     + void removeEmptyTrashLists()
     + void saveTrashList()
     + void loadTrashList()
-    + void showTrashList()
-    + void selectTrashList()
     + void sortTrashList()
     + boolean adminLogin(String username, String password)
     + void adminLogout()
-    + boolean isAdminLoggedIn()
     + List<TrashList> getTrashLists()
     + TrashList getTrashList()
     + void selectTrashList(int index)
 }
-class UI {
-    - Scanner input
+class JavaFXUI {
+    - Stage stage
     - SortingApp sortingApp
-    ~ boolean shutdown
+    - Map<Category, Button> containerButtons
+    - TrashList activeTrashList
 
-    + void displayUI()
-    - void showOptions()
-    + void showStations()
-    - int readChoice()
-    + void exitApp()
+    + void start(Stage stage)
+    - void startScreen()
+    - void showFindStation()
+    - void showCreateNewList()
+    - void showLoadTrashList()
+    - void showAdminLogin()
+    - void showAdminScreen()
+    - void demoRecyclingStation()
+    - void updateContainerHighlights(TrashList trashList)
+    - String getCategoryColor(Category category)
 }
 
 class Container {
@@ -47,27 +49,27 @@ class Container {
 
     + Container(int number, String color, Category category, double posX, double posY)
     + int getNumber()
-    + void setNumber(int input)
-    + String getColor()
-    + void setColor(String input)
     + Category getCategory()
     + void setCategory(Category input)
-    + double[] getPosition()
     + void setPosition(double posX, double posY)
     + String toString()
 }
+
 class RecyclingStation {
     - String name
     - String address
     - ArrayList<Container> containers
-    ~ ArrayList<Admin> admins
 
     + RecyclingStation(String name, String address)
     + String toString()
     + void addContainer(int number, String color, Category category, double posX, double posY)
+    + void addContainer(Category category)
     + void removeContainer(Container container)
-    + void moveContainer(Container container, double newX, double newY)
+    + String getName()
+    + String getAddress()
+    + List<Container> getContainers()
 }
+
 class TrashList {
     - List<Waste> wasteList
 
@@ -77,9 +79,11 @@ class TrashList {
     + void clearList()
     + List<Waste> getWasteList()
 }
-class AgentAPI{
-+ Category askAI(String waste)
+
+class AgentAPI {
+    + Category askAI(String waste)
 }
+
 class WasteGuide {
     - HashMap<String, Category> guide
 
@@ -88,6 +92,7 @@ class WasteGuide {
     + Category lookup(String waste)
     + void add(String waste, Category category)
 }
+
 class Waste {
     - String waste
     - Category category
@@ -99,72 +104,73 @@ class Waste {
     + void setCategory(Category category)
     + String toString()
 }
+
 class Admin {
     - String username
     - String password
     - String address
 
     + Admin(String username, String password, String address)
-    + String getUsername()
-    + void setUsername(String input)
     + String getPassword()
-    + void setPassword(String input)
     + String getAddress()
-    + void setAddress(String input)
-    + boolean checkPassword(String inputPassword)
 }
+
 class FileIO {
     + {static} void writeData(String path, String data, boolean append) throws IOException
     + {static} String readData(String path) throws FileNotFoundException
     + HashMap<String, Admin> readAdminData(String path)
 }
+
 enum Category {
-REST_EFTER_SORTERING
-POLSTREDE_MØBLER
-SPÅNPLADE
-BETON_OG_NATURSTEN
-GASBETON_OG_UGLASERET_TEGL
-GIPS
-ASFALT
-PLANGLAS
-HÅRD_PLAST
-PALLER
-JORD
-HAVEAFFALD
-KERAMIK_OG_PORCELÆN_OG_STENTØJ
-ETERNIT_OG_IKKE_STØVENDE_ASBEST
-DEPONI
-BEHANDLET_TRÆ
-TRYKIMPRÆGNERET_TRÆ
-STENULD
-GLASULD
-FLAMINGO
-PAPIR_TIL_MAKULERING
-...
+    REST_EFTER_SORTERING
+    POLSTREDE_MØBLER
+    SPÅNPLADE
+    BETON_OG_NATURSTEN
+    GASBETON_OG_UGLASERET_TEGL
+    GIPS
+    ASFALT
+    PLANGLAS
+    HÅRD_PLAST
+    PALLER
+    JORD
+    HAVEAFFALD
+    KERAMIK_OG_PORCELÆN_OG_STENTØJ
+    ETERNIT_OG_IKKE_STØVENDE_ASBEST
+    DEPONI
+    BEHANDLET_TRÆ
+    TRYKIMPRÆGNERET_TRÆ
+    STENULD
+    GLASULD
+    FLAMINGO
+    ...
 }
 
-class Main{
-+{static} void main (String[] args)
-
+class Main {
+    + {static} void main(String[] args)
 }
 
-UI o-- SortingApp
 SortingApp o-- RecyclingStation
-RecyclingStation o.. Admin
 SortingApp --> TrashList
-Admin ..> Category
 AgentAPI ..> Category
 RecyclingStation *-- Container
 SortingApp ..> FileIO
 TrashList *-- Waste
-Main ..> UI:uses
 SortingApp ..> AgentAPI
 SortingApp --> WasteGuide
 WasteGuide ..> FileIO
 WasteGuide ..> Category
 Container --> Category
 
-
-
+' --- Tilføjede relationer ---
+Main ..> JavaFXUI : launches
+JavaFXUI o-- SortingApp
+JavaFXUI --> TrashList
+JavaFXUI ..> Category
+JavaFXUI ..> Waste
+JavaFXUI ..> RecyclingStation
+JavaFXUI ..> Container
+SortingApp --> Admin
+Waste --> Category
+FileIO ..> Admin
 
 @enduml
