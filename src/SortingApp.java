@@ -110,11 +110,15 @@ public class SortingApp {
                 } else if (line.equals("#END")) {
                     currentList = null;
                 } else if (currentList != null && !line.isEmpty()) {
-                    String[] parts = line.split(";", 2);
-                    if (parts.length == 2 && !parts[1].isEmpty()) {
-                        currentList.addWaste(parts[0], Category.valueOf(parts[1]));
+                    // Kategorien står efter det SIDSTE semikolon. Så kan affald med ";" i navnet
+                    // (fx "Maling; halvtom") stadig indlæses, i stedet for at appen crasher ved opstart.
+                    int separator = line.lastIndexOf(';');
+                    if (separator == -1) {
+                        currentList.addWaste(line, null);
                     } else {
-                        currentList.addWaste(parts[0], null);
+                        String waste = line.substring(0, separator);
+                        String categoryName = line.substring(separator + 1).trim();
+                        currentList.addWaste(waste, parseCategory(categoryName));
                     }
                 }
             }
@@ -124,6 +128,19 @@ public class SortingApp {
             System.out.println("Affaldslister indlæst.");
         } catch (FileNotFoundException e) {
             System.out.println("Kunne ikke indlæse affaldsliste filen.");
+        }
+    }
+
+    // Tom eller ukendt kategori giver null (= ikke sorteret endnu), så én dårlig linje ikke stopper appen
+    private Category parseCategory(String categoryName) {
+        if (categoryName.isEmpty()) {
+            return null;
+        }
+        try {
+            return Category.valueOf(categoryName);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ukendt kategori i affaldslisten: " + categoryName);
+            return null;
         }
     }
 
