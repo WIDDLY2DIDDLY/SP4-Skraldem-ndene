@@ -25,7 +25,13 @@ public class RecyclingStation {
     }
 
     public void addContainer (Category category){
-        addContainer(0,"",category,0.0,0.0);
+        int nextNumber = 1;
+        for (Container c : containers){
+            if (c.getNumber()>=nextNumber){
+                nextNumber = c.getNumber() + 1;
+            }
+        }
+        addContainer(nextNumber,"",category,0.0,0.0);
     }
 
     public void removeContainer(Container container){
