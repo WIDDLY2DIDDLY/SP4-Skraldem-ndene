@@ -21,7 +21,7 @@ public class AgentAPI {
                 + "Er du i tvivl, så svar SPØRG_PERSONALET_PÅ_GENBRUGSPLADSEN.";
         try {
             AnthropicClient client = AnthropicOkHttpClient.builder() // Begynder at bygge klienten, der taler med Anthropics servere
-                    .apiKey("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")                 // API-nøglen (starter med "sk-ant-"). Viser Anthropic, hvis konto der betaler, please ikke del guys, bliver ruineret lol
+                    .apiKey(System.getenv("ANTHROPIC_API_KEY"))    // API-nøglen (starter med "sk-ant-"). Viser Anthropic, hvis konto der betaler, please ikke del guys, bliver ruineret lol
                     .build();                                        // Færdiggør klienten med indstillingerne ovenfor
 
             MessageCreateParams request = MessageCreateParams.builder() // Begynder at bygge forespørgslen (builder-mønsteret)
