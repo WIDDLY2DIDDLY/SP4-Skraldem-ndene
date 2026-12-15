@@ -16,9 +16,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
-import java.util.List;
 
 public class JavaFXUI extends Application {
     private Stage stage;
@@ -84,12 +81,10 @@ public class JavaFXUI extends Application {
             demoRecyclingStation();
         });
 
-
         Button admin = new Button("Admin");
         admin.setOnAction(e -> {
             showAdminLogin();
         });
-
 
         Button backBtn = new Button("Tilbage");
         backBtn.setOnAction(e -> {
@@ -417,23 +412,27 @@ public class JavaFXUI extends Application {
         int column = 0;
         int row = 0;
 
-        for (Category category : Category.values()) {
-            Button container = new Button(category.toString().replace("_", " "));
-            container.setPrefSize(180, 75);
-            container.setStyle(
-                    "-fx-background-color: #777777;" +
-                            "-fx-text-fill: white;" +
-                            "-fx-font-weight: bold;"
-            );
+        RecyclingStation station = sortingApp.getCurrentStation();
 
-            containerButtons.put(category, container);
-            grid.add(container, column, row);
+        if (station != null) {
+            for (Container c : station.getContainers()) {
+                Category category = c.getCategory();
+                Button container = new Button("#" + c.getNumber() + "\n" + category.toString().replace("_", " "));
+                container.setPrefSize(180, 75);
+                container.setStyle(
+                        "-fx-background-color: #777777;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-font-weight: bold;"
+                );
 
-            column++;
+                containerButtons.put(category, container);
+                grid.add(container, column, row);
 
-            if (column == 4) {
-                column = 0;
-                row++;
+                column++;
+                if (column == 4) {
+                    column = 0;
+                    row++;
+                }
             }
         }
 

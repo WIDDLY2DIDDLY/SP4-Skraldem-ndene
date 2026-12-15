@@ -1,3 +1,3 @@
 Name / Address / Containers "Number, Color, Category, posX, posY"
-BrøndbyGenbrug;Sydgårdsvej 21;1, rød, FARLIGT_AFFALD, 100.0, 50.0; 2, sort, KABLER, 120.0, 55.0
+BrøndbyGenbrug;Sydgårdsvej 21;1, rød, FARLIGT_AFFALD, 100.0, 50.0; 2, sort, KABLER, 120.0, 55.0; 3, grå, JERN_OG_METAL, 140.0, 50.0; 4, gul, BATTERIER, 160.0, 50.0; 5, blå, PAP, 180.0, 50.0; 6, blå, PAPIR, 200.0, 50.0; 7, grøn, FLASKER_OG_GLAS, 100.0, 100.0; 8, lilla, HÅRD_PLAST, 120.0, 100.0; 9, brun, RENT_TRÆ, 140.0, 100.0; 10, orange, SMÅ_HUSHOLDNINGSAPPARATER, 160.0, 100.0; 11, sort, DÆK_MED_OG_UDEN_FÆLGE, 180.0, 100.0; 12, grøn, HAVEAFFALD, 200.0, 100.0; 13, hvid, GIPS, 100.0, 150.0; 14, grå, REST_EFTER_SORTERING, 120.0, 150.0
 Påske;Påskeengen 50;1, blå, FARLIGT_AFFALD, 200.0, 50.0; 2, rød, KABLER, 200.0, 75.0
