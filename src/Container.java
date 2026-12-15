@@ -16,6 +16,25 @@ public class Container {
         return this.number;
     }
 
+    public Category getCategory(){
+        return this.category;
+    }
+
+    public void setCategory(Category input){
+        this.category = input;
+    }
+
+    public void setPosition(double posX, double posY){
+        this.position[0] = posX;
+        this.position[1] = posY;
+    }
+
+    @Override
+    public String toString(){
+        return "Container nr= " + this.number + "\n" + "Container color= " + this.color + "\n" + "Container category=" + this.category;
+    }
+
+
     public void setNumber(int input){
         this.number = input;
     }
@@ -28,25 +47,7 @@ public class Container {
         this.color = input;
     }
 
-    public Category getCategory(){
-        return this.category;
-    }
-
-    public void setCategory(Category input){
-        this.category = input;
-    }
-
     public double[] getPosition(){
         return position;
-    }
-
-    public void setPosition(double posX, double posY){
-        this.position[0] = posX;
-        this.position[1] = posY;
-    }
-
-    @Override
-    public String toString(){
-        return "Container nr= " + this.number + "\n" + "Container color= " + this.color + "\n" + "Container category=" + this.category;
     }
 }

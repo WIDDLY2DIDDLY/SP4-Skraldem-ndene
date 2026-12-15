@@ -18,8 +18,6 @@ public class RecyclingStation {
     }
 
 
-   private ArrayList<Admin> admins = new ArrayList<>();
-
     public void addContainer(int number, String color, Category category, double posX, double posY){
         containers.add(new Container(number, color, category, posX, posY));
     }
@@ -38,11 +36,6 @@ public class RecyclingStation {
         containers.remove(container);
     }
 
-    public void moveContainer(Container container, double newX, double newY){
-        container.setPosition(newX, newY);
-    }
-
-
     public String getName(){
         return name;
     }
@@ -53,6 +46,10 @@ public class RecyclingStation {
 
     public List<Container> getContainers(){
         return containers;
+    }
+
+    public void moveContainer(Container container, double newX, double newY){
+        container.setPosition(newX, newY);
     }
 
 }

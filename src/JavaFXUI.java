@@ -73,13 +73,7 @@ public class JavaFXUI extends Application {
         load.setOnAction(e -> {
             showLoadTrashList();
         });
-        Button showStation = new Button("Vis genbrugsplads");
-        showStation.setOnAction(e -> {
-            activeTrashList = sortingApp.getTrashList();
-            sortingApp.sortTrashList();
-            sortingApp.saveTrashList();
-            demoRecyclingStation();
-        });
+
 
         Button admin = new Button("Admin");
         admin.setOnAction(e -> {
@@ -91,7 +85,7 @@ public class JavaFXUI extends Application {
             startScreen();
         });
 
-        VBox centerMenu = new VBox(15, title, add, load, showStation, backBtn);
+        VBox centerMenu = new VBox(15, title, add, load, backBtn);
         centerMenu.setAlignment(Pos.CENTER);
 
         HBox topBar = new HBox(15, admin);
@@ -396,7 +390,7 @@ public class JavaFXUI extends Application {
     }
 
     private void demoRecyclingStation() {
-        Label title = new Label("Genbrugspladsen");
+        Label title = new Label(sortingApp.getCurrentStation().getName());
         title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
 
         Label description = new Label("Her kan du se, hvilke containere du skal bruge.");
