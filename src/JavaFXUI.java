@@ -7,6 +7,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.scene.layout.GridPane;
 import javafx.scene.effect.DropShadow;
@@ -15,10 +16,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
-import javafx.stage.Modality;
-import java.util.List;
 
 public class JavaFXUI extends Application {
     private Stage stage;
@@ -32,8 +29,8 @@ public class JavaFXUI extends Application {
     public void start(Stage stage) {
         this.stage = stage;
         this.stage.setTitle("Affaldssortering");
-        sortingapp.loadTrashList();
-        sortingapp.loadStations();
+        sortingApp.loadTrashList();
+        sortingApp.loadStations();
         startScreen();
 
         this.stage.show();
@@ -41,51 +38,53 @@ public class JavaFXUI extends Application {
 
     private void startScreen() {
         Label title = new Label("Velkommen til Affaldssortering");
-        title.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 20px; -fx-font-weight: bold;");
 
-        Button findStationBtn = new Button("Find genbrugsplads");
+        Button findStationBtn = new Button("Find Genbrugsplads");
         findStationBtn.setPrefWidth(200);
-
-        Button exitBtn = new Button("Afslut");
-        exitBtn.setPrefWidth(200);
-
         findStationBtn.setOnAction(e -> {
             showFindStation();
         });
-
+        Button exitBtn = new Button("Afslut");
+        exitBtn.setPrefWidth(200);
         exitBtn.setOnAction(e -> {
             Platform.exit();
         });
+
         VBox layout = new VBox(15, title, findStationBtn, exitBtn);
         layout.setAlignment(Pos.CENTER);
 
         Scene scene = new Scene(layout, 650, 450);
         stage.setScene(scene);
     }
+
     private void showFindStation() {
-        Label title = new Label("Find genbrugsplads");
-        title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+        Label title = new Label("Find Genbrugsplads");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 18px; -fx-font-weight: bold;");
 
-        Button add = new Button("Ny liste");
-        add.setOnAction(e -> {sortingApp.newTrashList(); showCreateNewList();});
+        Button add = new Button("Ny Liste");
+        add.setOnAction(e -> {
+            sortingApp.newTrashList();
+            showCreateNewList();
+        });
 
-        Button load = new Button("Find liste");
-
+        Button load = new Button("Find Liste");
+        load.setDisable(sortingApp.getTrashLists().isEmpty());
+        load.setOnAction(e -> {
+            showLoadTrashList();
+        });
         Button showStation = new Button("Vis genbrugsplads");
-
-        showStation.setOnAction(e -> {activeTrashList = sortingApp.getTrashList();
+        showStation.setOnAction(e -> {
+            activeTrashList = sortingApp.getTrashList();
             sortingApp.sortTrashList();
             sortingApp.saveTrashList();
-            demoRecyclingStation();});
-
-        load.setDisable(sortingApp.getTrashLists().isEmpty());
-        load.setOnAction(e -> {showLoadTrashList();});
+            demoRecyclingStation();
+        });
 
         Button admin = new Button("Admin");
         admin.setOnAction(e -> {
             showAdminLogin();
         });
-
 
         Button backBtn = new Button("Tilbage");
         backBtn.setOnAction(e -> {
@@ -94,6 +93,7 @@ public class JavaFXUI extends Application {
 
         VBox centerMenu = new VBox(15, title, add, load, showStation, backBtn);
         centerMenu.setAlignment(Pos.CENTER);
+
         HBox topBar = new HBox(15, admin);
         topBar.setAlignment(Pos.TOP_RIGHT);
         topBar.setPadding(new Insets(10));
@@ -107,6 +107,293 @@ public class JavaFXUI extends Application {
         stage.setScene(scene);
     }
 
+    private void showCreateNewList() {
+        Label title = new Label("Tilføj Affald");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 18px; -fx-font-weight: bold;");
+
+        TextField wasteInput = new TextField();
+        wasteInput.setPromptText("Indtast affald");
+        wasteInput.setMaxWidth(350);
+
+        Label feedbackLabel = new Label("");
+        feedbackLabel.setStyle("-fx-text-fill: red;");
+
+        ListView<String> viewTrashList = new ListView<>();
+        viewTrashList.setMaxWidth(350);
+        viewTrashList.setPrefHeight(190);
+
+        for (Waste w : sortingApp.getTrashList().getWasteList()) {
+            viewTrashList.getItems().add(w.getWaste());
+        }
+        Button addWaste = new Button("Tilføj");
+        addWaste.setOnAction(e -> {
+            String text = wasteInput.getText().trim();
+            if (text.isEmpty()) {
+                feedbackLabel.setText("Skriv noget affald først!");
+            } else if (text.contains(";")) {
+                feedbackLabel.setText("Affald må ikke indeholde ;");
+            } else {
+                sortingApp.getTrashList().addWaste(text, null);
+                sortingApp.saveTrashList();
+                viewTrashList.getItems().add(text);
+                wasteInput.clear();
+                feedbackLabel.setText("");
+            }
+        });
+
+        Button removeWaste = new Button("Fjern");
+        removeWaste.setOnAction(e -> {
+            String selected = viewTrashList.getSelectionModel().getSelectedItem();
+            if (selected == null) {
+                feedbackLabel.setText("Vælg affald først!");
+            } else {
+                sortingApp.getTrashList().removeWaste(selected);
+                sortingApp.saveTrashList();
+                viewTrashList.getItems().remove(selected);
+                feedbackLabel.setText("");
+            }
+        });
+
+        Button clearList = new Button("Ryd");
+        clearList.setOnAction(e -> {
+            sortingApp.getTrashList().clearList();
+            sortingApp.saveTrashList();
+            viewTrashList.getItems().clear();
+            feedbackLabel.setText("");
+        });
+
+        Button backBtn = new Button("Tilbage");
+        backBtn.setOnAction(e -> {
+            sortingApp.removeEmptyTrashLists();
+            sortingApp.saveTrashList();
+            showFindStation();
+        });
+
+        Button findContainerBtn = new Button("Find containere");
+        findContainerBtn.setOnAction(e -> {
+            if (viewTrashList.getItems().isEmpty()) {
+                feedbackLabel.setText("Tilføj et stykke affald først!");
+            } else {
+                feedbackLabel.setText("");
+                sortingApp.sortTrashList();
+                sortingApp.saveTrashList();
+                activeTrashList = sortingApp.getTrashList();
+                demoRecyclingStation();
+            }
+        });
+
+        HBox buttonRow = new HBox(15, addWaste, removeWaste, clearList);
+        buttonRow.setAlignment(Pos.CENTER);
+
+        VBox centerMenu = new VBox(10, title, wasteInput, feedbackLabel, buttonRow, viewTrashList);
+        centerMenu.setAlignment(Pos.CENTER);
+        centerMenu.setPadding(new Insets(15));
+
+        BorderPane bottomBar = new BorderPane();
+        bottomBar.setLeft(backBtn);
+        bottomBar.setRight(findContainerBtn);
+        bottomBar.setPadding(new Insets(10, 15, 15, 15));
+
+        BorderPane root = new BorderPane();
+        root.setCenter(centerMenu);
+        root.setBottom(bottomBar);
+
+        Scene scene = new Scene(root, 650, 450);
+        stage.setScene(scene);
+    }
+
+    private void showLoadTrashList() {
+        Stage popup = new Stage();
+        popup.initOwner(stage);
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle("Find Liste");
+
+        Label title = new Label("Vælg Liste");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 16px; -fx-font-weight: bold;");
+
+        ListView<String> savedLists = new ListView<>();
+        savedLists.setPrefHeight(180);
+
+        for (int i = 0; i < sortingApp.getTrashLists().size(); i++) {
+            int antalTing = sortingApp.getTrashLists().get(i).getWasteList().size();
+            savedLists.getItems().add("Affaldsliste " + (i + 1) + " (" + antalTing + " ting)");
+        }
+
+        Label feedbackLabel = new Label("");
+        feedbackLabel.setStyle("-fx-text-fill: red;");
+
+        Button openBtn = new Button("Vælg");
+        openBtn.setOnAction(e -> {
+            int selectedIndex = savedLists.getSelectionModel().getSelectedIndex();
+            if (selectedIndex == -1) {
+                feedbackLabel.setText("Vælg en liste først!");
+            } else {
+                feedbackLabel.setText("");
+                sortingApp.selectTrashList(selectedIndex);
+                popup.close();
+                showCreateNewList();
+            }
+        });
+
+        Button cancelBtn = new Button("Annuller");
+        cancelBtn.setOnAction(e -> {
+            popup.close();
+        });
+
+        VBox centerBox = new VBox(10, title, savedLists, feedbackLabel);
+        centerBox.setAlignment(Pos.CENTER);
+        centerBox.setPadding(new Insets(15));
+
+        BorderPane bottomBar = new BorderPane();
+        bottomBar.setLeft(cancelBtn);
+        bottomBar.setRight(openBtn);
+        bottomBar.setPadding(new Insets(0, 15, 15, 15));
+
+        BorderPane root = new BorderPane();
+        root.setCenter(centerBox);
+        root.setBottom(bottomBar);
+
+        Scene popupScene = new Scene(root, 350, 320);
+        popup.setScene(popupScene);
+        popup.showAndWait();
+    }
+
+    private void showAdminLogin() {
+        Stage popup = new Stage();
+        popup.initOwner(stage);
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle("Admin Login");
+
+        Label title = new Label("Log ind");
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 15px; -fx-font-weight: bold;");
+        Label feedbackLabel = new Label("");
+        feedbackLabel.setStyle("-fx-text-fill: red;");
+
+        TextField usernameInput = new TextField();
+        usernameInput.setPromptText("Brugernavn");
+        usernameInput.setStyle("-fx-font-size: 12px;");
+        usernameInput.setMaxWidth(150);
+
+        PasswordField passwordInput = new PasswordField();
+        passwordInput.setPromptText("Adgangskode");
+        passwordInput.setStyle("-fx-font-size: 12px;");
+        passwordInput.setMaxWidth(150);
+
+        Button loginBtn = new Button("Log ind");
+        loginBtn.setOnAction(e -> {
+            String username = usernameInput.getText().trim();
+            String password = passwordInput.getText().trim();
+            if (username.isEmpty() || password.isEmpty()) {
+                feedbackLabel.setText("Udfyld både brugernavn og adgangskode!");
+            } else if (sortingApp.adminLogin(username, password)) {
+                feedbackLabel.setText("");
+                System.out.println("Admin logget ind");
+                popup.close();
+                showAdminScreen();
+            } else {
+                feedbackLabel.setText("Forkert brugernavn eller adgangskode!");
+                passwordInput.clear();
+            }
+        });
+        Button cancelBtn = new Button("Annuller");
+        cancelBtn.setOnAction(e -> {
+            popup.close();
+        });
+
+        VBox centerBox = new VBox(10, title, usernameInput, passwordInput, feedbackLabel);
+        centerBox.setAlignment(Pos.CENTER);
+        centerBox.setPadding(new Insets(15));
+
+        BorderPane bottomBar = new BorderPane();
+        bottomBar.setLeft(cancelBtn);
+        bottomBar.setRight(loginBtn);
+        bottomBar.setPadding(new Insets(0, 15, 15, 15));
+
+        BorderPane root = new BorderPane();
+        root.setCenter(centerBox);
+        root.setBottom(bottomBar);
+
+        Scene adminScene = new Scene(root, 300, 210);
+        popup.setScene(adminScene);
+        popup.showAndWait();
+
+    }
+
+    private void showAdminScreen() {
+        RecyclingStation station = sortingApp.getCurrentStation();
+        Label title = new Label("Panel –  " + "" + station.getName());
+        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 18px; -fx-font-weight: bold;");
+
+        ComboBox<Category> categoryBox = new ComboBox<>();
+        categoryBox.getItems().addAll(Category.values());
+        categoryBox.getItems().removeAll(
+                Category.VI_MODTAGER_IKKE,
+                Category.SPØRG_PERSONALET_PÅ_GENBRUGSPLADSEN);
+        categoryBox.setPromptText("Vælg kategori");
+        categoryBox.setMaxWidth(350);
+
+        Label feedbackLabel = new Label("");
+        feedbackLabel.setStyle("-fx-text-fill: red;");
+
+        ListView<String> viewContainers = new ListView<>();
+        viewContainers.setMaxWidth(350);
+        viewContainers.setPrefHeight(190);
+
+        if (station != null) {
+            for (Container c : station.getContainers()) {
+                viewContainers.getItems().add(c.getCategory().toString());
+            }
+        }
+
+        Button addContainer = new Button("Tilføj");
+        addContainer.setOnAction(e -> {
+            Category chosen = categoryBox.getValue();
+            if (chosen == null) {
+                feedbackLabel.setText("Vælg en kategori først!");
+            } else if (station != null) {
+                station.addContainer(chosen);
+                viewContainers.getItems().add(chosen.toString());
+                categoryBox.setValue(null);
+                feedbackLabel.setText("");
+            }
+        });
+
+        Button removeContainer = new Button("Fjern");
+        removeContainer.setOnAction(e -> {
+            int selectedIndex = viewContainers.getSelectionModel().getSelectedIndex();
+            if (selectedIndex == -1) {
+                feedbackLabel.setText("Vælg en container først!");
+            } else if (station != null) {
+                Container toRemove = station.getContainers().get(selectedIndex);
+                station.removeContainer(toRemove);
+                viewContainers.getItems().remove(selectedIndex);
+                feedbackLabel.setText("");
+            }
+        });
+        Button logoutBtn = new Button("Log ud");
+        logoutBtn.setOnAction(e -> {
+            sortingApp.adminLogout();
+            showFindStation();
+        });
+
+        HBox buttonRow = new HBox(15, addContainer, removeContainer);
+        buttonRow.setAlignment(Pos.CENTER);
+
+        VBox centerMenu = new VBox(10, title, categoryBox, feedbackLabel, buttonRow, viewContainers);
+        centerMenu.setAlignment(Pos.CENTER);
+        centerMenu.setPadding(new Insets(15));
+
+        BorderPane topBar = new BorderPane();
+        topBar.setLeft(logoutBtn);
+        topBar.setPadding(new Insets(10, 15, 15, 15));
+
+        BorderPane root = new BorderPane();
+        root.setCenter(centerMenu);
+        root.setTop(topBar);
+
+        Scene scene = new Scene(root, 650, 450);
+        stage.setScene(scene);
+    }
 
     private void demoRecyclingStation() {
         Label title = new Label("Genbrugspladsen");
@@ -125,23 +412,27 @@ public class JavaFXUI extends Application {
         int column = 0;
         int row = 0;
 
-        for (Category category : Category.values()) {
-            Button container = new Button(category.toString().replace("_", " "));
-            container.setPrefSize(180, 75);
-            container.setStyle(
-                    "-fx-background-color: #777777;" +
-                            "-fx-text-fill: white;" +
-                            "-fx-font-weight: bold;"
-            );
+        RecyclingStation station = sortingApp.getCurrentStation();
 
-            containerButtons.put(category, container);
-            grid.add(container, column, row);
+        if (station != null) {
+            for (Container c : station.getContainers()) {
+                Category category = c.getCategory();
+                Button container = new Button("#" + c.getNumber() + "\n" + category.toString().replace("_", " "));
+                container.setPrefSize(180, 75);
+                container.setStyle(
+                        "-fx-background-color: #777777;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-font-weight: bold;"
+                );
 
-            column++;
+                containerButtons.put(category, container);
+                grid.add(container, column, row);
 
-            if (column == 4) {
-                column = 0;
-                row++;
+                column++;
+                if (column == 4) {
+                    column = 0;
+                    row++;
+                }
             }
         }
 
@@ -228,292 +519,6 @@ public class JavaFXUI extends Application {
         int hue = (category.ordinal() * 37) % 360;
         javafx.scene.paint.Color color = javafx.scene.paint.Color.hsb(hue, 0.8, 0.9);
 
-        return String.format("#%02X%02X%02X", (int)(color.getRed() * 255), (int)(color.getGreen() * 255), (int)(color.getBlue() * 255));
-    }
-
-
-    private void showCreateNewList() {
-        activeTrashList = sortingApp.getTrashList();
-
-        Label title = new Label("Min affaldsliste");
-        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
-
-        TextField wasteInput = new TextField();
-        wasteInput.setPromptText("Skriv navnet på dit affald...");
-
-        ListView<String> wasteView = new ListView<>();
-        wasteView.setPrefHeight(300);
-
-        Runnable refreshList = () -> {
-            wasteView.getItems().clear();
-
-            for (Waste waste : activeTrashList.getWasteList()) {
-                wasteView.getItems().add(waste.getWaste());
-            }
-        };
-
-        Button addButton = new Button("Tilføj affald");
-        addButton.setOnAction(e -> {
-            String wasteName = wasteInput.getText().trim();
-
-            if (!wasteName.isEmpty()) {
-                activeTrashList.addWaste(wasteName, null);
-                wasteInput.clear();
-                refreshList.run();
-            }
-        });
-
-        Button removeButton = new Button("Fjern markeret");
-        removeButton.setOnAction(e -> {
-            String selected = wasteView.getSelectionModel()
-                    .getSelectedItem();
-
-            if (selected != null) {
-                activeTrashList.removeWaste(selected);
-                refreshList.run();
-            }
-        });
-
-        Button clearButton = new Button("Ryd liste");
-        clearButton.setOnAction(e -> {
-            activeTrashList.clearList();
-            refreshList.run();
-        });
-
-        Button stationButton = new Button("Vis genbrugsstation");
-        stationButton.setOnAction(e -> {
-            sortingApp.sortTrashList();
-            sortingApp.saveTrashList();
-
-            activeTrashList = sortingApp.getTrashList();
-
-            demoRecyclingStation();
-        });
-
-        Button backButton = new Button("Tilbage");
-        backButton.setOnAction(e -> showFindStation());
-
-        HBox inputRow = new HBox(10, wasteInput, addButton);
-        inputRow.setAlignment(Pos.CENTER);
-
-        HBox actionRow = new HBox(
-                10, removeButton, clearButton, stationButton
-        );
-        actionRow.setAlignment(Pos.CENTER);
-
-        VBox root = new VBox(
-                15, title, inputRow, wasteView, actionRow, backButton
-        );
-
-        root.setPadding(new Insets(25));
-        root.setAlignment(Pos.CENTER);
-
-        refreshList.run();
-
-        Scene scene = new Scene(root, 900, 650);
-        stage.setScene(scene);
-    }
-
-
-    private void showLoadTrashList() {
-        List<TrashList> savedLists = sortingApp.getTrashLists();
-
-        Stage popup = new Stage();
-        popup.initOwner(stage);
-        popup.initModality(Modality.APPLICATION_MODAL);
-        popup.setTitle("Find liste");
-
-        Label title = new Label("Vælg en affaldsliste:");
-
-        ListView<String> listView = new ListView<>();
-        listView.setPrefHeight(180);
-
-        for (int i = 0; i < savedLists.size(); i++) {
-            int numberOfItems = savedLists.get(i).getWasteList().size();
-
-            listView.getItems().add(
-                    "Affaldsliste " + (i + 1) +
-                            " (" + numberOfItems + " ting)"
-            );
-        }
-
-        Label feedbackLabel = new Label("");
-
-        Button chooseButton = new Button("Vælg liste");
-        chooseButton.setOnAction(e -> {
-            int selectedIndex =
-                    listView.getSelectionModel().getSelectedIndex();
-
-            if (selectedIndex == -1) {
-                feedbackLabel.setText("Vælg en liste først!");
-            } else {
-                TrashList selectedList = savedLists.get(selectedIndex);
-
-                sortingApp.selectTrashList(selectedIndex);
-                activeTrashList = sortingApp.getTrashList();
-
-                popup.close();
-                showCreateNewList();
-            }
-        });
-
-        Button cancelButton = new Button("Annuller");
-        cancelButton.setOnAction(e -> popup.close());
-
-        HBox buttons = new HBox(10, chooseButton, cancelButton);
-        buttons.setAlignment(Pos.CENTER);
-
-        VBox layout = new VBox(
-                10,
-                title,
-                listView,
-                feedbackLabel,
-                buttons
-        );
-
-        layout.setPadding(new Insets(15));
-        layout.setAlignment(Pos.CENTER);
-
-        Scene popupScene = new Scene(layout, 350, 300);
-
-        popup.setScene(popupScene);
-        popup.showAndWait();
-    }
-
-    private void showAdminLogin() {
-        Stage popup = new Stage();
-        popup.initOwner(stage);
-        popup.initModality(Modality.APPLICATION_MODAL);
-        popup.setTitle("Admin Login");
-
-        Label title = new Label("Log ind");
-        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 15px; -fx-font-weight: bold;");
-        Label feedbackLabel = new Label("");
-        feedbackLabel.setStyle("-fx-text-fill: red;");
-
-        TextField usernameInput = new TextField();
-        usernameInput.setPromptText("Brugernavn");
-        usernameInput.setStyle("-fx-font-size: 12px;");
-        usernameInput.setMaxWidth(150);
-
-        PasswordField passwordInput = new PasswordField();
-        passwordInput.setPromptText("Adgangskode");
-        passwordInput.setStyle("-fx-font-size: 12px;");
-        passwordInput.setMaxWidth(150);
-
-        Button loginBtn = new Button("Log ind");
-        loginBtn.setOnAction(e -> {
-            String username = usernameInput.getText().trim();
-            String password = passwordInput.getText().trim();
-            if (username.isEmpty() || password.isEmpty()) {
-                feedbackLabel.setText("Udfyld både brugernavn og adgangskode!");
-            } else if (sortingapp.adminLogin(username, password)) {
-                feedbackLabel.setText("");
-                System.out.println("Admin logget ind");
-                popup.close();
-                showAdminScreen();
-            } else {
-                feedbackLabel.setText("Forkert brugernavn eller adgangskode!");
-                passwordInput.clear();
-            }
-        });
-        Button cancelBtn = new Button("Annuller");
-        cancelBtn.setOnAction(e -> {
-            popup.close();
-        });
-
-        VBox centerBox = new VBox(10, title, usernameInput, passwordInput, feedbackLabel);
-        centerBox.setAlignment(Pos.CENTER);
-        centerBox.setPadding(new Insets(15));
-
-        BorderPane bottomBar = new BorderPane();
-        bottomBar.setLeft(cancelBtn);
-        bottomBar.setRight(loginBtn);
-        bottomBar.setPadding(new Insets(0, 15, 15, 15));
-
-        BorderPane root = new BorderPane();
-        root.setCenter(centerBox);
-        root.setBottom(bottomBar);
-
-        Scene adminScene = new Scene(root, 300, 210);
-        popup.setScene(adminScene);
-        popup.showAndWait();
-
-    }
-
-    private void showAdminScreen() {
-        RecyclingStation station = sortingapp.getCurrentStation();
-        Label title = new Label("Panel –  "+ "" + station.getName());
-        title.setStyle("-fx-font-family: sans-serif; -fx-font-size: 18px; -fx-font-weight: bold;");
-
-        ComboBox<Category> categoryBox = new ComboBox<>();
-        categoryBox.getItems().addAll(Category.values());
-        categoryBox.getItems().removeAll(
-                Category.VI_MODTAGER_IKKE,
-                Category.SPØRG_PERSONALET_PÅ_GENBRUGSPLADSEN);
-        categoryBox.setPromptText("Vælg kategori");
-        categoryBox.setMaxWidth(350);
-
-        Label feedbackLabel = new Label("");
-        feedbackLabel.setStyle("-fx-text-fill: red;");
-
-        ListView<String> viewContainers = new ListView<>();
-        viewContainers.setMaxWidth(350);
-        viewContainers.setPrefHeight(190);
-
-        if (station != null) {
-            for (Container c : station.getContainers()) {
-                viewContainers.getItems().add(c.getCategory().toString());
-            }
-        }
-
-        Button addContainer = new Button("Tilføj");
-        addContainer.setOnAction(e -> {
-            Category chosen = categoryBox.getValue();
-            if (chosen == null) {
-                feedbackLabel.setText("Vælg en kategori først!");
-            } else if (station != null) {
-                station.addContainer(chosen);
-                viewContainers.getItems().add(chosen.toString());
-                categoryBox.setValue(null);
-                feedbackLabel.setText("");
-            }
-        });
-
-        Button removeContainer = new Button("Fjern");
-        removeContainer.setOnAction(e -> {
-            int selectedIndex = viewContainers.getSelectionModel().getSelectedIndex();
-            if (selectedIndex == -1) {
-                feedbackLabel.setText("Vælg en container først!");
-            } else if (station != null) {
-                Container toRemove = station.getContainers().get(selectedIndex);
-                station.removeContainer(toRemove);
-                viewContainers.getItems().remove(selectedIndex);
-                feedbackLabel.setText("");
-            }
-        });
-        Button logoutBtn = new Button("Log ud");
-        logoutBtn.setOnAction(e -> {
-            sortingapp.adminLogout();
-            showFindStation();
-        });
-
-        HBox buttonRow = new HBox(15, addContainer, removeContainer);
-        buttonRow.setAlignment(Pos.CENTER);
-
-        VBox centerMenu = new VBox(10, title, categoryBox, feedbackLabel, buttonRow, viewContainers);
-        centerMenu.setAlignment(Pos.CENTER);
-        centerMenu.setPadding(new Insets(15));
-
-        BorderPane topBar = new BorderPane();
-        topBar.setLeft(logoutBtn);
-        topBar.setPadding(new Insets(10, 15, 15, 15));
-
-        BorderPane root = new BorderPane();
-        root.setCenter(centerMenu);
-        root.setTop(topBar);
-
-        Scene scene = new Scene(root, 650, 450);
-        stage.setScene(scene);
+        return String.format("#%02X%02X%02X", (int) (color.getRed() * 255), (int) (color.getGreen() * 255), (int) (color.getBlue() * 255));
     }
 }
