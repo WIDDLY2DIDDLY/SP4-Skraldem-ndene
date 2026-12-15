@@ -24,7 +24,7 @@ rectangle "Affaldssortering" {
 
 ' Aktører
 u --> UC1
-a --|> u
+a --> UC1
 a --> UC6
 a --> UC7
 a --> UC8
