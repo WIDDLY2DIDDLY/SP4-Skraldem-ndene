@@ -11,3 +11,11 @@ Radio;
 Antenne;
 Dæk;
 #END
+#LIST
+afdækningspap;
+#END
+#LIST
+afdækningspap;REST_EFTER_SORTERING
+affaldsdæk;SPØRG_PERSONALET_PÅ_GENBRUGSPLADSEN
+blyant;REST_EFTER_SORTERING
+#END
