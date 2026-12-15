@@ -10,25 +10,15 @@ public class Admin {
         this.address = address;
     }
 
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String input){
-        this.username = input;
-    }
-
     public String getPassword(){
         return password;
     }
 
-    public void setPassword(String input) {
-        this.password = input;
-    }
 
     public String getAddress() {
         return this.address;
     }
+
 
     public void setAddress(String input){
         this.address = input;
@@ -37,4 +27,17 @@ public class Admin {
     public boolean checkPassword(String inputPassword) {
         return this.password.equals(inputPassword);
     }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String input){
+        this.username = input;
+    }
+
+    public void setPassword(String input) {
+        this.password = input;
+    }
+
 }

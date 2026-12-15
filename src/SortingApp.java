@@ -2,7 +2,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 import java.util.HashMap;
 
 
@@ -51,17 +50,10 @@ public class SortingApp {
         }
     }
 
-    public ArrayList<RecyclingStation> getStations() {
-        return stations;
-    }
-
     public RecyclingStation getCurrentStation() {
         return currentStation;
     }
 
-    public void selectStation(RecyclingStation station) {
-        currentStation = station;
-    }
 
     public void newTrashList() {
         trashList = new TrashList();
@@ -131,35 +123,6 @@ public class SortingApp {
         }
     }
 
-    public void showTrashList() {
-        if (trashLists.isEmpty()) {
-            System.out.println("Der findes ingen affaldsliste.");
-            return;
-        }
-        for (int i = 0; i < trashLists.size(); i++) {
-            System.out.println("Affaldsliste " + (i + 1));
-        }
-    }
-
-    public void selectTrashList() {
-        showTrashList();
-
-        if (trashLists.isEmpty()) {
-            return;
-        }
-        Scanner scan = new Scanner(System.in);
-
-        System.out.println("Vælg affaldsliste:");
-
-        int choice = scan.nextInt();
-
-        if (choice >= 1 && choice <= trashLists.size()) {
-            trashList = trashLists.get(choice - 1);
-            System.out.println("Affaldsliste valgt.");
-        } else {
-            System.out.println("Ugyldigt valg.");
-        }
-    }
 
     public void sortTrashList() {
         for (Waste waste : trashList.getWasteList()) {
@@ -203,14 +166,6 @@ public class SortingApp {
         this.admin = null;
     }
 
-    public boolean isAdminLoggedIn() {
-        if (this.admin != null) {
-            return true;
-        }
-
-        return false;
-    }
-
     public List<TrashList> getTrashLists() {
         return trashLists;
     }
@@ -224,6 +179,15 @@ public class SortingApp {
             trashList = trashLists.get(index);
         }
     }
+
+    public ArrayList<RecyclingStation> getStations() {
+        return stations;
+    }
+
+    public void selectStation(RecyclingStation station) {
+        currentStation = station;
+    }
+
 }
 
 
