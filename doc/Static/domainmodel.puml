@@ -29,6 +29,6 @@ TrashList *-- Waste : has-a
 
 AgentAPI ..> Category : uses
 
-Admin ..> Category : uses
+
 
 @enduml
