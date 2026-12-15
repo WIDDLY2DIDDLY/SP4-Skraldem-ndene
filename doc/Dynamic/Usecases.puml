@@ -13,7 +13,6 @@ usecase "Admin login UC6" as UC6
 
 usecase "Remove container UC7" as UC7
 usecase "Add container UC8" as UC8
-usecase "Move container UC9" as UC9
 usecase "Add waste UC10" as UC10
 usecase "Remove waste UC11" as UC11
 usecase "Show the trash list UC12" as UC12
@@ -23,7 +22,6 @@ usecase "Clear trash list UC13" as UC13
 a --> UC1
 UC6 <--> UC7
 UC6 <--> UC8
-UC6 <--> UC9
 
 
 u --> UC1
